@@ -36,6 +36,9 @@ PRIVATE_PATTERNS = (
 
 
 def repo_root() -> Path:
+    cwd = Path.cwd()
+    if (cwd / 'pyproject.toml').is_file() and (cwd / 'src/mopu').is_dir():
+        return cwd
     return Path(__file__).resolve().parents[2]
 
 

@@ -17,8 +17,8 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install .
-      - run: python -m mopu.lints
-      - run: python -m unittest discover -s tests -v
+      - run: PYTHONPATH=src python -m mopu.lints
+      - run: PYTHONPATH=src python -m unittest discover -s tests -v
       - run: |
           for f in src/mopu/web/*.js integrations/openclaw/*.js; do
             node --check "$f"
