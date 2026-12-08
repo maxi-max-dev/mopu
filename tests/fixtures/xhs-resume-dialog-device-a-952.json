@@ -1,0 +1,178 @@
+[
+  {
+    "node": 0,
+    "view": null,
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      0,
+      0,
+      1080,
+      2341
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 1,
+    "view": null,
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      0,
+      0,
+      1080,
+      2341
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 2,
+    "view": "android:id/content",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      0,
+      0,
+      1080,
+      2341
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 3,
+    "view": "com.xingin.xhs:id/real_dialog_view",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      211,
+      693,
+      869,
+      1648
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 4,
+    "view": null,
+    "class": "android.view.ViewGroup",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      211,
+      693,
+      869,
+      1648
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 5,
+    "view": "com.xingin.xhs:id/iv_unfinished_draft_dialog_cover",
+    "class": "android.widget.ImageView",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      211,
+      693,
+      869,
+      1351
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 6,
+    "view": "com.xingin.xhs:id/btn_unfinished_draft_dialog_exit",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      781,
+      713,
+      849,
+      781
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 7,
+    "view": "com.xingin.xhs:id/tv_unfinished_draft_dialog_remind",
+    "class": "android.widget.TextView",
+    "text": "继续编辑图文笔记吗？",
+    "description": "null",
+    "bounds": [
+      345,
+      1400,
+      735,
+      1466
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 8,
+    "view": "com.xingin.xhs:id/tv_unfinished_draft_dialog_save_draft",
+    "class": "android.widget.TextView",
+    "text": "存草稿",
+    "description": "null",
+    "bounds": [
+      260,
+      1515,
+      526,
+      1603
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 9,
+    "view": "com.xingin.xhs:id/tv_unfinished_draft_dialog_edit",
+    "class": "android.widget.TextView",
+    "text": "去编辑",
+    "description": "null",
+    "bounds": [
+      555,
+      1513,
+      821,
+      1601
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 10,
+    "view": null,
+    "class": "android.widget.ImageView",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      793,
+      725,
+      837,
+      769
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  }
+]

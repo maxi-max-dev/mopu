@@ -9,7 +9,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--openclaw-home',type=Path,default=Path.home()/'.openclaw')
     p.add_argument('--state',type=Path,default=(Path.home()/'.local/share/phone-harness' if (Path.home()/'.local/share/phone-harness').exists() else Path.home()/'.local/share/mopu'))
-    p.add_argument('--agent',default='main');p.add_argument('--name',default='Jarvis')
+    p.add_argument('--agent',default='main');p.add_argument('--name',default='Mopu')
     args=p.parse_args(); root=args.openclaw_home.expanduser().resolve()
     config=root/'openclaw.json'; original=config.read_bytes(); obj=json.loads(original)
     agent=next((a for a in obj.get('agents',{}).get('list',[]) if a.get('id')==args.agent),None)

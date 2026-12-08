@@ -55,9 +55,13 @@ class ReviewTests(unittest.TestCase):
         q=Queue(self.q.path);t=q.get(self.task['id'])
         self.assertEqual(q.total(t),1339);self.assertEqual(t['reviews'][0]['state'],'closed')
         self.assertEqual(t['status'],'blocked');self.assertIsNone(q.lease)
-    def test_cancel_does_not_allow_duplicate_budget_escape(self):
-        with self.assertRaises(PermissionError):self.q.cancel(self.task['id'])
-        with self.assertRaises(PermissionError):self.q.add('New','Same work','a','A')
+    def test_human_cancel_preserves_counters_and_closes_task(self):
+        total=self.q.total(self.task)
+        self.q.cancel(self.task['id'])
+        self.assertEqual(self.task['status'],'cancelled')
+        self.assertEqual(self.q.total(self.task),total)
+        self.assertFalse(self.q.needs_review(self.task))
+        with self.assertRaises(PermissionError):self.q.authorize_task(self.task,{'user_authorization':'Cancel test','authorization_id':'cancelled-001','max_calls':2,'max_deliveries':0})
     def test_other_preexisting_task_cannot_be_claimed_around_hold(self):
         self.q.data['tasks'].append({'id':'other','agent':'a','status':'queued','steps':0,'wait_reason':''})
         self.q.owner='agent';self.assertIsNone(self.q.claim('a'))

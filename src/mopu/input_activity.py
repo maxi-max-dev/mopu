@@ -1,4 +1,5 @@
 """Read-only input capability probe. Never injects kernel input events."""
+from .local_transport import adb_env
 import asyncio
 import hashlib
 import re
@@ -110,14 +111,10 @@ class InputMonitor:
             if kind:self.activity.record('device',kind,self.idle())
 
     async def close(self):
+        from .transport_guard import stop_process
         for p in self.processes:
-            if p.returncode is None:
-                try:p.terminate()
-                except ProcessLookupError:pass
-        for p in self.processes:
-            try:await asyncio.wait_for(p.wait(),2)
-            except asyncio.TimeoutError:
-                p.kill();await p.wait()
+            if not await stop_process(p):
+                self.device.fault_transport('input_reader_cleanup_stuck', p.pid)
         self.processes=[]
 
     async def session(self):
@@ -131,8 +128,9 @@ class InputMonitor:
         try:
             for node in nodes:
                 if not d.connected or not d.lockfile:return
+                d.check_transport()
                 p=await asyncio.create_subprocess_exec(d.config['adb'],'-s',d.serial,'shell','getevent','-lt',node['path'],
-                    stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
+                    stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL,env=adb_env(d.config,d.state))
                 self.processes.append(p);readers.append(asyncio.create_task(self.read(p,node)))
             await asyncio.sleep(.25)
             if any(t.done() for t in readers):raise RuntimeError('输入事件通道无法持续读取')

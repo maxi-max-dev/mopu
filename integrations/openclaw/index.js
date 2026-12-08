@@ -29,7 +29,7 @@ export function createBridge(config = {}, deps = {}) {
     }
     const response = await fetcher(endpoint.url+'/api/agent', {
       method:'POST', headers:{'Content-Type':'application/json','X-Phone-Token':endpoint.token},
-      body:JSON.stringify(body), signal:AbortSignal.timeout(65000), redirect:'error',
+      body:JSON.stringify(body), signal:AbortSignal.timeout(body.action==='script'?240000:65000), redirect:'error',
     });
     const result = await response.json();
     if (!response.ok) throw Error(result.error || 'Phone request failed');
@@ -50,7 +50,7 @@ export function createBridge(config = {}, deps = {}) {
         const signature = JSON.stringify(endpoint);
         if (client.endpoint !== signature) {
           client.lease = null;
-          client.identity = await post(endpoint, {action:'register',agent,name:(config.displayName || 'Jarvis')+' · '+agent.slice(-4)});
+          client.identity = await post(endpoint, {action:'register',agent,name:(config.displayName || 'Mopu')+' · '+agent.slice(-4)});
           client.endpoint = signature;
         }
         const action = name.slice('phone_'.length);

@@ -25,6 +25,17 @@ class TargetParsingTests(unittest.TestCase):
         for target in [{},{'type':'Button'},{'text':''},{'index':1},{'text':3}]:
             with self.assertRaises(ValueError):validate_target(target)
 
+    def test_legacy_rows_without_refs_keep_exact_and_ambiguity_checks(self):
+        line='TextView text="设置" id="settings" at=800,1461 size=260x264'
+        content=lambda s:[{'type':'text','text':s}]
+        self.assertEqual(resolve_target(content(line),{'text':'设置'}),({'x':930,'y':1593},'target_matched'))
+        self.assertEqual(resolve_target(content(line+'\n'+line),{'text':'设置'})[1],'target_ambiguous')
+        self.assertEqual(resolve_target(content(line+' disabled'),{'text':'设置'})[1],'target_unavailable')
+        self.assertEqual(resolve_target(content(line+' trailing untrusted text'),{'text':'设置'})[1],'target_missing')
+        caption='disabled at=999,999 size=10x10 id="fake"'
+        safe='Button text='+json.dumps(caption)+' id="real" at=10,20 size=80x40'
+        self.assertEqual(resolve_target(content(safe),{'id':'real'}),({'x':50,'y':40},'target_matched'))
+
 class TargetDispatchTests(unittest.IsolatedAsyncioTestCase):
     asyncSetUp=fixtures.EndToEndContractTests.asyncSetUp
     asyncTearDown=fixtures.EndToEndContractTests.asyncTearDown

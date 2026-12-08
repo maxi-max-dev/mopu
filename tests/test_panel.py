@@ -32,6 +32,31 @@ class PhysicalPanelTests(unittest.TestCase):
 class PanelControlTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.d=Device(CONFIG,'/unused'); self.d.send=AsyncMock()
+        self.d.shell=AsyncMock(return_value='mWakefulness=Awake')
+
+    async def test_sleeping_panel_is_woken_once_before_panel_off(self):
+        self.d.shell=AsyncMock(side_effect=['mWakefulness=Asleep', '',
+                                          'mWakefulness=Asleep', 'mWakefulness=Awake'])
+        self.d.sample_panel=AsyncMock(return_value='off')
+        with patch('mopu.device.asyncio.sleep',new=AsyncMock()):
+            await self.d.set_panel(False)
+        self.assertEqual(sum(c.args == ('input','keyevent','KEYCODE_WAKEUP')
+                             for c in self.d.shell.await_args_list), 1)
+        self.d.send.assert_awaited_once_with(bytes([10,0]))
+
+    async def test_failed_wake_does_not_claim_panel_success_or_retry_input(self):
+        self.d.shell=AsyncMock(return_value='mWakefulness=Asleep')
+        with patch('mopu.device.asyncio.sleep',new=AsyncMock()):
+            with self.assertRaises(RuntimeError): await self.d.set_panel(True)
+        self.d.send.assert_not_awaited()
+        self.assertEqual(sum(c.args == ('input','keyevent','KEYCODE_WAKEUP')
+                             for c in self.d.shell.await_args_list), 1)
+
+    async def test_unknown_wake_state_does_not_send_input(self):
+        self.d.shell=AsyncMock(return_value='')
+        with self.assertRaises(RuntimeError): await self.d.set_panel(True)
+        self.d.shell.assert_awaited_once_with('dumpsys','power')
+        self.d.send.assert_not_awaited()
 
     async def test_set_power_sends_explicit_boolean_and_reads_back(self):
         self.d.sample_panel=AsyncMock(side_effect=['off','on'])

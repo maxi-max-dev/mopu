@@ -1,0 +1,245 @@
+{
+  "source": "device-a 2026-12-02 publish-page-observe.json; app fields sanitized, class restored from resource role",
+  "nodes": [
+    {
+      "node": 31,
+      "bounds": [
+        405,
+        1161,
+        708,
+        1227
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "发作品",
+      "view": "m.l.plugin.tools_plugin:id/publish_container",
+      "class": "android.widget.FrameLayout",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 39,
+      "bounds": [
+        504,
+        1161,
+        609,
+        1227
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "发作品",
+      "view": "m.l.plugin.tools_plugin:id/publish_txt",
+      "class": "android.widget.TextView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 42,
+      "bounds": [
+        546,
+        487,
+        606,
+        547
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "重新选择照片",
+      "view": "m.l.plugin.tools_plugin:id/open_photo_select_page",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 44,
+      "bounds": [
+        24,
+        640,
+        708,
+        714
+      ],
+      "clickable": true,
+      "editable": true,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "合成正文",
+      "view": "m.l.plugin.tools_plugin:id/edt_content_editor",
+      "class": "android.widget.EditText",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 58,
+      "bounds": [
+        24,
+        576,
+        708,
+        640
+      ],
+      "clickable": true,
+      "editable": true,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "合成标题",
+      "view": "m.l.plugin.tools_plugin:id/et_title_editor",
+      "class": "android.widget.EditText",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 67,
+      "bounds": [
+        113,
+        487,
+        173,
+        547
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "图片",
+      "view": "m.l.plugin.tools_plugin:id/images_thumbnail",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 68,
+      "bounds": [
+        185,
+        487,
+        245,
+        547
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "图片",
+      "view": "m.l.plugin.tools_plugin:id/images_thumbnail",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 69,
+      "bounds": [
+        257,
+        487,
+        317,
+        547
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "图片",
+      "view": "m.l.plugin.tools_plugin:id/images_thumbnail",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 70,
+      "bounds": [
+        329,
+        487,
+        389,
+        547
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "图片",
+      "view": "m.l.plugin.tools_plugin:id/images_thumbnail",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 71,
+      "bounds": [
+        401,
+        487,
+        461,
+        547
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "图片",
+      "view": "m.l.plugin.tools_plugin:id/images_thumbnail",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 72,
+      "bounds": [
+        473,
+        487,
+        533,
+        547
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "图片",
+      "view": "m.l.plugin.tools_plugin:id/images_thumbnail",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 77,
+      "bounds": [
+        239,
+        135,
+        482,
+        459
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "图片",
+      "view": "m.l.plugin.tools_plugin:id/images_thumbnail",
+      "class": "android.widget.ImageView",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    }
+  ]
+}

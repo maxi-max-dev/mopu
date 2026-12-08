@@ -70,7 +70,7 @@ class FeedbackTests(unittest.IsolatedAsyncioTestCase):
         class Reader:
             async def readline(self):return await lines.get()
         p.stdout=Reader()
-        with patch('mopu.device.asyncio.create_subprocess_exec',AsyncMock(return_value=p)),patch('mopu.device.os.killpg'):
+        with patch('mopu.device.asyncio.create_subprocess_exec',AsyncMock(return_value=p)),patch('mopu.device.os.killpg',side_effect=ProcessLookupError):
             if guard:
                 with self.assertRaises(PermissionError):await d.backend(name,args,1,guard,'Codex')
             else:await d.backend(name,args,1,actor='Codex')

@@ -3,6 +3,8 @@
 No general shell/path API. Each call transfers at most 4 MiB. Durable offsets
 advance only after readback. A failed chunk is reconciled at the same offset.
 """
+from .local_transport import adb_env
+from .transport_guard import stop_process
 import asyncio
 import contextlib
 from contextvars import ContextVar
@@ -93,6 +95,12 @@ class Transfers:
 
     async def run(self, command, guard, data=None, timeout=48):
         """Bounded existing-device subprocess, terminated promptly on lease loss."""
+        self.device.check_transport()
+        async with self.device.adb_lock:
+            self.device.check_transport()
+            return await self._run(command, guard, data, timeout)
+
+    async def _run(self, command, guard, data=None, timeout=48):
         guard()
         if not self.device.connected or not self.device.lockfile: raise PermissionError('设备独占锁未持有')
         started=time.monotonic(); out=b''
@@ -100,7 +108,7 @@ class Transfers:
         proc = await asyncio.create_subprocess_exec(self.device.config['adb'], '-s', self.device.serial,
             'shell', '-T', 'sh', '-c', shlex.quote(command),
             stdin=asyncio.subprocess.PIPE if data is not None else asyncio.subprocess.DEVNULL,
-            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, env=adb_env(self.device.config,self.directory.parent))
         pending = asyncio.create_task(proc.communicate(data))
         try:
             async with asyncio.timeout(timeout):
@@ -111,14 +119,18 @@ class Transfers:
                 guard()
                 if proc.returncode: raise RuntimeError('文件操作失败：' + err.decode(errors='replace')[:160])
                 return out
+        except asyncio.TimeoutError:
+            self.device.fault_transport('transfer_timeout', proc.pid)
+            raise RuntimeError('文件操作超时；已阻止后续连接，保留清单供核对') from None
         finally:
-            if proc.returncode is None:
-                with contextlib.suppress(ProcessLookupError): proc.kill()
-                await proc.wait()
+            stopped = await stop_process(proc)
+            if not stopped:
+                self.device.fault_transport('transfer_cleanup_stuck', proc.pid)
             if not pending.done():
                 pending.cancel()
                 with contextlib.suppress(asyncio.CancelledError): await pending
             record_timing(category,started,len(data) if data is not None else 0,len(out))
+            if not stopped: raise RuntimeError('文件传输进程未退出；已阻止后续连接')
 
     async def remote_guard(self, directory, guard):
         # Every path is broker-generated; Android's shared-storage alias is
@@ -334,10 +346,22 @@ class TransferJobs:
             expiry = c.queue.lease['expires'] if c.queue.lease else None
             c.queue.check(agent,token)
             c.queue.lease['expires'] = expiry
+            if task.get('long_task'):
+                c.queue.ensure_budget(task,0)
+            if task.get('pending_delivery'):
+                raise PermissionError('待核验发送存在；停止文件后台操作')
         try:
+            previous = -1
             while True:
                 async with c.op:
                     guard()
+                    if task.get('long_task'):
+                        # Every chunk/checksum consumes the ORIGINAL grant;
+                        # background work cannot mint an unmetered file budget.
+                        c.queue.ensure_budget(task,1)
+                        task['steps']+=1
+                        task['file_chunks']=task.get('file_chunks',0)+1
+                        c.queue.save()
                     c.observations.invalidate(task['id'])
                     result = await c.transfers.handle('mobile_transfer_'+job['operation'], args, task, guard, background=True)
                     if job['operation']=='verify':
@@ -347,6 +371,9 @@ class TransferJobs:
                     if result['status'] in (('uploaded','verified','downloaded') if job['operation']=='push' else ('downloaded',)):
                         job.update(status='complete',finished_at=now())
                         break
+                    if job['bytes_done'] <= previous:
+                        raise RuntimeError('传输未推进；停止循环，保留偏移供核对')
+                    previous = job['bytes_done']
                 await asyncio.sleep(0)
         except (Exception,asyncio.CancelledError) as exc:
             job.update(status='interrupted',error=str(exc)[:250] or 'broker stopped',finished_at=now())

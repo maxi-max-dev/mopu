@@ -95,6 +95,16 @@ class TransferTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.c.transfer_jobs.jobs[job['id']]['status'],'interrupted')
         self.assertEqual(list(self.phone.iterdir()),[])
 
+    async def test_background_stops_when_offset_does_not_advance(self):
+        (self.source/'sample').write_bytes(b'x')
+        self.c.transfers.handle=AsyncMock(return_value={'id':'test','uploaded':0,'size':1,'status':'uploading'})
+        job=await self.call('start',operation='push',source='sample',sha256=hashlib.sha256(b'x').hexdigest())
+        await asyncio.gather(*self.c.transfer_jobs.workers)
+        actual=self.c.transfer_jobs.jobs[job['id']]
+        self.assertEqual(actual['status'],'interrupted')
+        self.assertIn('未推进',actual['error'])
+        self.assertEqual(self.c.transfers.handle.await_count,2)
+
     async def test_paths_hash_and_foreign_ids(self):
         f=await self.upload()
         for args in ({'source':'../escape','sha256':f['sha256']},{'source':'/etc/passwd','sha256':f['sha256']}):
@@ -140,7 +150,8 @@ class ProcessGuardTests(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as tmp:
             script=Path(tmp)/'fake-adb'
             script.write_text('#!/bin/sh\nprintf measured\n');script.chmod(0o700)
-            d=SimpleNamespace(config={'adb':str(script)},serial='fake',connected=True,lockfile=True)
+            from mopu.device import Device
+            d=Device({'adb':str(script),'serial':'fake'},tmp);d.connected=True;d.lockfile=True
             transfers=Transfers(tmp,d);profile={};token=PROFILE.set(profile)
             try:
                 self.assertEqual(await transfers.run('sensitive-path',lambda:None),b'measured')
@@ -155,7 +166,8 @@ class ProcessGuardTests(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as tmp:
             script=Path(tmp)/'fake-adb'
             script.write_text('#!/bin/sh\nexec sleep 10\n');script.chmod(0o700)
-            d=SimpleNamespace(config={'adb':str(script)},serial='fake',connected=True,lockfile=True)
+            from mopu.device import Device
+            d=Device({'adb':str(script),'serial':'fake'},tmp);d.connected=True;d.lockfile=True
             transfers=Transfers(tmp,d);started=time.monotonic()
             def guard():
                 if time.monotonic()-started > .15: raise PermissionError('taken over')

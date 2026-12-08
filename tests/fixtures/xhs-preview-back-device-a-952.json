@@ -1,0 +1,50 @@
+[
+  {
+    "node": 7,
+    "view": "com.xingin.xhs:id/imageEditRoot",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      0,
+      0,
+      1080,
+      2341
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 22,
+    "view": "com.xingin.xhs:id/imageCloseIcon",
+    "class": "android.widget.ImageView",
+    "text": "null",
+    "description": "返回",
+    "bounds": [
+      37,
+      139,
+      96,
+      198
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 29,
+    "view": "com.xingin.xhs:id/capa_light_edit_next",
+    "class": "android.widget.TextView",
+    "text": "下一步",
+    "description": "null",
+    "bounds": [
+      846,
+      2224,
+      1041,
+      2322
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "label": "抖音",
+  "verified": false,
+  "note": "Historical device-a controls. Exact Android versionName was not recorded.",
+  "steps": [
+    {
+      "key": "profile",
+      "kind": "click",
+      "label": "我",
+      "id": "我",
+      "expect": "account_label"
+    },
+    {
+      "key": "create",
+      "kind": "click",
+      "label": "+",
+      "fallbacks": [
+        "创作",
+        "拍摄",
+        "拍摄，按钮"
+      ]
+    },
+    {
+      "key": "pick_images",
+      "kind": "pick",
+      "label": "相册",
+      "fallbacks": [
+        "图片",
+        "照片"
+      ],
+      "expect_count": "material_count"
+    },
+    {
+      "key": "next",
+      "kind": "click",
+      "label": "下一步",
+      "fallbacks": [
+        "完成"
+      ]
+    },
+    {
+      "key": "title",
+      "kind": "text",
+      "field": "title",
+      "label": "标题",
+      "fallbacks": [
+        "et_title_editor",
+        "添加标题"
+      ]
+    },
+    {
+      "key": "body",
+      "kind": "text",
+      "field": "body",
+      "label": "正文",
+      "fallbacks": [
+        "edt_content_editor",
+        "添加作品描述..."
+      ]
+    },
+    {
+      "key": "preview_check",
+      "kind": "check",
+      "expect_count": "material_count"
+    },
+    {
+      "key": "publish",
+      "kind": "submit",
+      "label": "发布视频",
+      "fallbacks": [
+        "发布图文",
+        "发作品",
+        "发布"
+      ]
+    },
+    {
+      "key": "work_check",
+      "kind": "verify",
+      "label": "作品管理",
+      "fallbacks": [
+        "作品",
+        "内容管理"
+      ]
+    }
+  ],
+  "schema": 1,
+  "platform": "douyin",
+  "app_version": null,
+  "source": "device-a observations 2026-12-02",
+  "profile_header": [
+    "jdn",
+    "p6_",
+    "抖音号"
+  ],
+  "popup_rules": [],
+  "readback": {
+    "frames": 3,
+    "settle_ms": 400,
+    "outer_scrolls": 0,
+    "end_scrolls": 0
+  },
+  "controls": {
+    "change_album_layout": "m.l.plugin.tools_plugin:id/change_album_layout",
+    "sure_view_container": "m.l.plugin.tools_plugin:id/sure_view_container",
+    "sure_view": "m.l.plugin.tools_plugin:id/sure_view",
+    "et_title_editor": "m.l.plugin.tools_plugin:id/et_title_editor",
+    "edt_content_editor": "m.l.plugin.tools_plugin:id/edt_content_editor",
+    "publish_container": "m.l.plugin.tools_plugin:id/publish_container",
+    "tv_title": "com.ss.android.ugc.aweme:id/tv_title"
+  },
+  "album_root": "所有照片"
+}

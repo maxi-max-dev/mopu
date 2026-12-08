@@ -14,8 +14,8 @@ const labels = {queued:'等待执行',running:'正在执行',paused:'已暂停',
 function toast(text) { $('toast').textContent = text; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').hidden=true,6000); }
 function element(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=text; return node; }
 async function api(path, body) {
- const response = await fetch('/api/'+path, {method:body?'POST':'GET', headers:{'X-Phone-Token':window.PHONE_TOKEN,'Content-Type':'application/json'}, ...(body?{body:JSON.stringify(body)}:{})});
- const result=await response.json(); if(!response.ok)throw Error(result.error||'本地服务请求失败'); return result;
+ const response = await PhoneConnection.request('/api/'+path, {method:body?'POST':'GET', headers:{'Content-Type':'application/json'}, ...(body?{body:JSON.stringify(body)}:{})});
+ return response.json();
 }
 async function control(action, data={}) {
  if(controlBusy)return;
@@ -44,6 +44,7 @@ $('integrationCheck').onclick=async()=>{try{state=await api('state');renderInteg
 for(const [button,source]of [['copyMcp','mcpCommand'],['copyCli','cliCommand']])$(button).onclick=async()=>{try{await navigator.clipboard.writeText($(source).textContent);toast('命令已复制；请替换为此聊天的独立标识。');}catch(e){toast('复制不可用，请选中上方命令手动复制。');}};
 for (const action of ['connect','takeover','release','pause','reconnect','rotate']) $(action).onclick=()=>control(action);
 $('modeMain').onclick=()=>control('mode_main');
+$('emptyConnect').onclick=()=>control(state?.device.connected?'mode_main':'connect');
 $('panelPower').onclick=async()=>{if(controlBusy||panelBusy)return;const on=panelState()==='off';panelBusy=true;renderPanel();try{await control('panel_power',{on});}finally{panelBusy=false;renderPanel();}};
 $('disconnect').onclick=async()=>{await control('disconnect');$('settings').close();};
 $('addOpen').onclick=()=>{
@@ -56,7 +57,7 @@ function updateNewTaskHint(){const a=state.agents.find(x=>x.id===$('agentSelect'
 $('agentSelect').onchange=updateNewTaskHint;
 $('newTaskForm').onsubmit=async event=>{event.preventDefault();try{state=await api('control',{action:'add',title:$('taskTitle').value,instruction:$('taskInstruction').value,agent:$('agentSelect').value});$('newTask').close();$('newTaskForm').reset();taskView='queue';searchText='';$('taskSearch').value='';selectedTasks.clear();taskPane(true);render();toast('任务已加入队列，等待原助手领取。');}catch(error){toast(error.message);}};
 function send(data){if(socket?.readyState!==WebSocket.OPEN){toast('视频连接未就绪，请重新连接。');return false;}socket.send(JSON.stringify({...data,generation:state?.generation}));return true;}
-function hasControl(){return state?.owner==='human'&&state?.device.connected&&!state?.device.background_mode;}
+function hasControl(){return performance.now()-stateReceivedAt<3500&&state?.owner==='human'&&state?.device.connected&&!state?.device.background_mode;}
 function panelState(){const t=state?.device.telemetry;if(!state?.device.connected||performance.now()-stateReceivedAt>3500||t?.panel_age==null||t.panel_age+(performance.now()-stateReceivedAt)/1000>5)return 'unknown';return ['on','off'].includes(t.panel)?t.panel:'unknown';}
 function renderPanel(){
  const panel=panelState(), button=$('panelPower'), label={on:'已亮屏',off:'已息屏',unknown:'待确认'}[panel];
@@ -90,10 +91,10 @@ function renderInputActivity(){
  $('inputActivityState').textContent=label;$('inputActivityEnabled').checked=!!a.enabled;$('inputActivityEnabled').disabled=controlBusy;
  $('inputActivityHint').textContent=a.error||(!a.verified?'正式告警尚未启用。完成实体触摸与远程输入对照后才能确认来源。':'只在远程人工与助手均未操作时提醒；无法判断操作者身份。');
  const test=a.test?.status;
- $('inputDeliveryState').textContent=!a.notifications_configured?'飞书未配置':test==='sent'?'飞书测试已发送':test==='unknown'?'上次送达结果未知，不自动重发':test==='failed'?'飞书测试失败':test==='sending'?'飞书测试发送中':'飞书通道已配置';
+ $('inputDeliveryState').textContent=!a.notifications_configured?'飞书未配置':test==='sent'?'飞书测试已发送':test==='unknown'?'上次投递结果未知，不自动重发':test==='failed'?'飞书测试失败':test==='sending'?'飞书测试发送中':'飞书通道已配置';
  $('inputNotifyTest').disabled=controlBusy||!a.notifications_configured||['sent','sending','unknown'].includes(test);
  const kinds={tap:'点击',swipe:'滑动',long_press:'长按',double_tap:'双击',key:'导航按键',text:'文字输入',app:'打开应用或链接',power:'电源键',volume:'音量键'};
- const notices={pending:'合并记录中',sending:'提醒发送中',sent:'已发送飞书提醒',failed:'提醒失败',unknown:'送达结果未知',cooldown:'冷却期间 · 仅记录',held_unverified:'来源待实测 · 未提醒',unconfigured:'未配置通知',expired:'历史事件 · 未补发'};
+ const notices={pending:'合并记录中',sending:'提醒发送中',sent:'已发送飞书提醒',failed:'提醒失败',unknown:'投递结果未知',cooldown:'冷却期间 · 仅记录',held_unverified:'来源待实测 · 未提醒',unconfigured:'未配置通知',expired:'历史事件 · 未补发'};
  const showApps=activityTab==='apps';
  $('appVisitsTab').setAttribute('aria-selected',String(showApps));$('inputCountsTab').setAttribute('aria-selected',String(!showApps));
  const appState=!a.enabled?'disabled':!online?'offline':a.apps?.status||'unknown';
@@ -264,7 +265,7 @@ function askDelete(ids){
  deleteIds=[...ids];const tasks=state.tasks.filter(t=>deleteIds.includes(t.id));
  $('deleteSummary').textContent=`将 ${tasks.length} 个任务移入回收站？`;
  $('deleteNames').replaceChildren(...tasks.map(t=>element('li','',t.title)));
- $('deleteCaution').textContent=tasks.some(t=>t.id===state.current)?'包含正在执行的任务：会先停止并交回你控制，已发出的动作可能已经完成。':tasks.some(t=>t.pending_delivery||t.continuation?.required)?'包含待核验或待检查任务：删除不会清除这些记录，也不会解除原有续接检查。':'';
+ $('deleteCaution').textContent=tasks.some(t=>t.id===state.current)?'包含正在执行的任务：会先停止并交回你控制，已发出的动作可能已经完成。':tasks.some(t=>t.pending_delivery||t.continuation?.required)?'删除保留进度和发送记录；无未确认发送的旧任务不再阻挡新任务。':'';
  $('deleteError').textContent='';show('deleteTasks');
 }
 $('confirmTrash').onclick=async()=>{
@@ -290,7 +291,7 @@ async function beginEdit(task){
 function deliveryText(task){
  const d=task.delivery_summary;
  if(!d||d.coverage==='unrecorded')return '发送数量未知 · 尚无逐条记录';
- return `已核验 ${d.verified} · 待确认 ${d.pending} · 未发送 ${d.not_sent}（仅记录项）`;
+ return `已核验 ${d.verified} · 待确认 ${d.pending} · 未发送 ${d.not_sent} · 用户跳过未知 ${d.skipped_unknown || 0}（仅记录项）`;
 }
 function taskActions(task,full=false){
  const controls=element('div','task-controls');
@@ -298,6 +299,7 @@ function taskActions(task,full=false){
  more.onclick=e=>e.stopPropagation();more.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();more.open=false;summary.focus();}};
  function add(text,fn,disabled=false,cls='',primary=false){const b=element('button',primary?'task-main':cls,text);b.disabled=disabled;b.onclick=e=>{e.stopPropagation();fn();};(primary?controls:more).append(b);}
  const active=!['done','cancelled'].includes(task.status);
+ if(active&&!task.pending_delivery)add('结束任务并保留记录',()=>control('cancel',{id:task.id}),false,'danger');
  if(task.deleted_at){add('恢复任务',()=>manageTasks('restore',[task.id]),false,'',true);if(!full)add('查看记录',()=>detail(task.id));controls.append(more);return controls;}
  if(task.status==='running')add('暂停任务',()=>manageTasks('hold',[task.id]),false,'',true);
  else if(!full)add(task.status==='unverified'||task.pending_delivery?'查看待核验项':task.user_held?'查看暂停原因':active?'查看任务':'查看结果',()=>detail(task.id),false,'',true);
@@ -307,7 +309,7 @@ function taskActions(task,full=false){
   if(task.status!=='running')add(task.user_held?'取消单独暂停':'暂停任务',()=>manageTasks(task.user_held?'resume':'hold',[task.id]));
  }
  if(!task.user_held&&['queued','paused'].includes(task.status))add('调整顺序',()=>openOrder(task));
- if(!task.user_held&&task.reviews?.at(-1)?.kind!=='whole_task'&&task.continuation&&['blocked','paused','unverified'].includes(task.status)&&(task.long_task||task.continuation.required))add('检查并续接',()=>openContinuationReview(task),state.owner!=='human'||state.lease_active);
+ if(!task.user_held&&task.continuation&&['blocked','paused','unverified'].includes(task.status)&&(task.long_task||task.continuation.required))add('检查并续接',()=>openContinuationReview(task),state.owner!=='human'||state.lease_active);
  if(!task.user_held&&!task.pending_delivery&&!task.long_task&&!task.continuation?.required&&(['blocked','unverified'].includes(task.status)||(task.status==='paused'&&task.wait_reason)))add('处理后重新排队',()=>control('retry',{id:task.id}));
  add('移入回收站',()=>askDelete([task.id]),false,'danger');controls.append(more);
  return controls;
@@ -393,24 +395,37 @@ function renderQueue(){
 }
 
 function render(){
- $('modeMain').hidden=!state?.device.background_mode;
+ $('modeMain').hidden=!state?.device.connected||!state?.device.background_mode;
  $('modeMain').disabled=!!state?.lease_active||!!state?.current;
  $('backgroundModeNote').hidden=!state?.device.background_mode;
  const msRows=$('multiscreenProgress');msRows.replaceChildren();
- for(const job of state?.multiscreen_jobs||[]){if(job.finished_at)continue;for(const row of job.screens||[]){msRows.append(element('div','note',`副屏 ${row.display} / ${row.app||''} / ${row.step||''} / ${row.status||job.status}`));}}
+ for(const job of state?.multiscreen_jobs||[]){if(job.finished_at)continue;for(const row of job.screens||[]){msRows.append(element('div','note',`副屏 ${row.display ?? row.id} / ${row.app||''} / ${row.step||''} / ${row.status||job.status}`));}}
  renderInputActivity();
  if(!state)return;$('runtimeVersion').textContent='v'+(state.server_version||'版本待核验');$('closePauses').checked=state.settings.close_pauses;const connected=state.device.connected, owner=state.owner, telemetry=state.device.telemetry||{}, current=state.tasks.find(task=>task.id===state.current), head=state.tasks.find(task=>!task.deleted_at&&!task.user_held&&['queued','paused','running'].includes(task.status));
+ const background=connected&&state.device.background_mode, busy=!!state.lease_active||!!state.current;
+ $('emptyTitle').textContent=background?'手机已连接，主屏画面未打开':'你的手机，在这里。';
+ $('emptyDescription').textContent=background?(busy?'后台任务正在运行，手机主屏仍由你使用。':'后台任务已空闲，可以打开手机主屏。'):'USB 直连 · 实体屏幕可关闭 · 静音状态可核验';
+ $('emptyHint').textContent=background?(busy?'先接管或结束当前任务，再连接主屏。':'点击下方按钮，在电脑上查看和操作手机。'):'首次使用请解锁手机并允许 USB 调试。';
+ $('emptyConnect').textContent=background?'连接手机主屏':'连接手机';
+ $('emptyConnect').disabled=background&&busy;
  if(!connected)actionOverlay.clear();
  $('connection').textContent=connected?'USB 已连接':'USB 未连接';$('usbDot').className=connected?'online':'';
- $('ownerDot').className='owner-dot '+owner;
+ $('ownerDot').className='owner-dot '+(owner==='agent'&&!current?'paused':owner);
  const headOnline=state.agents.some(a=>a.id===(current||head)?.agent&&a.online);
- const names={human:'你正在控制手机',agent:current?(headOnline?current.agent_name+' 持有手机':'原助手未响应，等待续接'):'手机可由助手领取',paused:'手机任务已暂停',transition:'正在交接控制权'};
+ const names={human:'你正在控制手机',agent:current?(headOnline?current.agent_name+' 持有手机':'原助手未响应，等待续接'):(head?'等待助手领取':'当前没有任务执行'),paused:'手机任务已暂停',transition:'正在交接控制权'};
  $('ownerTitle').textContent=connected?(names[owner]||'等待连接'):'会话未开始';
  $('ownerDescription').textContent=!connected?(state.device.error||'连接 USB 手机，开始本地投屏'):owner==='human'?'助手已停止读取和输入，你可以直接操作':owner==='agent'?(current?.wait?.label&&current.wait.code!=='running'?current.wait.label+' · '+current.wait.next_action:current?.action||(head?'等待 '+head.agent_name+' 领取「'+head.title+'」':'等待助手添加手机任务')):owner==='transition'?'等待已发出的动作结束；后续动作已停止':'任务进度已保留，交回后重新观察当前画面';
  if(connected&&owner==='human')$('ownerDescription').textContent=head?(head.agent_name+(headOnline?'近期有响应':'离线')+' · 当前未执行'):'当前没有任务执行';
  $('ownerTitle').title=$('ownerDescription').textContent;
- $('release').textContent=head&&!headOnline?'允许助手领取':'交回助手';
- $('release').title='只交出手机控制权，不会启动AI；一次授权任务可由原聊天调用phone_start直接开始';
+ if(connected&&owner==='agent'&&state.intake_open&&!current&&!state.intake_task)$('ownerDescription').textContent='手机空闲，任意助手可领取获授权的新任务；旧任务不会自动启动';
+ $('takeover').textContent=state.device.background_mode?'暂停并接管':'我来操作';
+ $('takeover').title='停止助手读取和输入，控制权交给你；不会自动打开主屏画面';
+ $('modeMain').className='subtle';
+ $('modeMain').title=$('modeMain').disabled?'先暂停并结束当前任务，再打开主屏画面':'在电脑上打开主屏画面；这不会启动助手任务';
+ $('pause').textContent=current?'暂停任务':'暂停领取';
+ $('pause').title=current?'暂停全部手机任务':'暂停助手领取任务，保留待办进度';
+ $('release').textContent='交给助手';
+ $('release').title='一次交出后保持开放：助手经统一入口领取授权任务；我来操作或暂停立即撤权';
  $('connect').hidden=connected;$('takeover').hidden=!connected||owner==='human';$('release').hidden=!connected||owner==='agent';$('pause').hidden=!connected||owner==='human'||owner==='paused';
  for(const button of document.querySelectorAll('[data-key],#textOpen,#rotate'))button.disabled=!hasControl();
  $('quiet').disabled=!connected||!!state.device.background_mode;
@@ -419,13 +434,23 @@ function render(){
  $('orientationLabel').textContent=state.device.width>state.device.height?'转竖屏':'转横屏';
  renderPanel();
  renderHealth();
- if(!connected||state.device.background_mode){canvas.hidden=true;$('emptyScreen').hidden=false;$('stageLabel').hidden=!state.device.background_mode;$('stageLabel').textContent='副屏后台模式：主屏由你使用；在手机副屏面板查看或接管任务。';rendered=0;}
+ if(!connected||state.device.background_mode){canvas.hidden=true;$('emptyScreen').hidden=false;$('stageLabel').hidden=!state.device.background_mode;$('stageLabel').textContent=busy?'副屏后台模式 · 主屏由你使用':'后台已空闲 · 点击「连接手机主屏」恢复画面';rendered=0;}
  else if(!rendered){$('stageLabel').hidden=false;$('stageLabel').textContent='正在接收实时画面…';}
  $('events').replaceChildren(...state.events.slice(-12).reverse().map(event=>{const row=element('div');row.append(element('time','',new Date(event.at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})),document.createTextNode(event.message));return row;}));
  renderQueue();
  if($('capabilitiesDetail').open)renderCapabilities();
 }
-async function poll(){try{state=await api('state');stateReceivedAt=performance.now();render();}catch(error){actionOverlay.clear();$('connection').textContent='本地服务已断开';$('stageLabel').hidden=false;$('stageLabel').textContent='连接中断，画面与输入已暂停';if(state){state.owner='paused';state.device.connected=false;}renderPanel();renderHealth();canvas.classList.remove('controllable');}finally{setTimeout(poll,1000);}}
+async function poll(){
+ try{state=await api('state');stateReceivedAt=performance.now();render();}
+ catch(error){
+  pointer=null;actionOverlay.clear();stateReceivedAt=0;
+  if(state){state.owner='paused';state.device.connected=false;render();}
+  $('ownerTitle').textContent='控制台正在重新连接';$('ownerDescription').textContent=error.message;
+  $('connection').textContent='本地服务连接中断 · 自动恢复中';
+  $('stageLabel').hidden=false;$('stageLabel').textContent='连接中断，画面与输入已暂停；正在自动恢复…';
+  canvas.classList.remove('controllable');
+ }finally{setTimeout(poll,1000);}
+}
 function resetDecoder(){if(decoder&&decoder.state!=='closed')decoder.close();decoder=null;config=null;needKey=true;}
 function configure(bytes){
  let offset=-1;for(let i=0;i<bytes.length-4;i++){if(bytes[i]===0&&bytes[i+1]===0){let n=bytes[i+2]===1?i+3:bytes[i+2]===0&&bytes[i+3]===1?i+4:-1;if(n>=0&&(bytes[n]&31)===7){offset=n;break;}}}
@@ -448,9 +473,10 @@ function video(buffer){
  decoder.decode(new EncodedVideoChunk({type:key?'key':'delta',timestamp:Number(flags&((1n<<61n)-1n)),data:payload}));needKey=false;
 }
 function websocket(){
- socket=new WebSocket(location.origin.replace('http:','ws:')+'/stream?token='+encodeURIComponent(window.PHONE_TOKEN));socket.binaryType='arraybuffer';
+ if(socket&&socket.readyState<WebSocket.CLOSING)return;
+ const currentSocket=socket=new WebSocket(location.origin.replace('http:','ws:')+'/stream?token='+encodeURIComponent(window.PHONE_TOKEN));socket.binaryType='arraybuffer';
  socket.onmessage=event=>{try{if(typeof event.data==='string'){const data=JSON.parse(event.data);if(data.type==='size'){pointer=null;actionOverlay.clear();packetSize={width:data.width,height:data.height};resetDecoder();}else if(data.type==='action')actionOverlay.receive(data);else if(data.type==='action_clear')actionOverlay.clear();else if(data.type==='error'){actionOverlay.clear();toast(data.message);}}else video(event.data);}catch(error){toast(error.message);}};
- socket.onclose=event=>{pointer=null;actionOverlay.clear();resetDecoder();$('stageLabel').hidden=false;$('stageLabel').textContent='视频连接断开（'+event.code+'），正在恢复观看通道…';setTimeout(websocket,2000);};
+ socket.onclose=event=>{if(socket!==currentSocket)return;socket=null;pointer=null;actionOverlay.clear();resetDecoder();$('stageLabel').hidden=false;$('stageLabel').textContent='视频连接断开（'+event.code+'），正在恢复观看通道…';setTimeout(websocket,2000);};
 }
 function coordinates(event){const rect=canvas.getBoundingClientRect();return{x:Math.round((event.clientX-rect.left)*packetSize.width/rect.width),y:Math.round((event.clientY-rect.top)*packetSize.height/rect.height),...packetSize};}
 canvas.addEventListener('pointerdown',event=>{if(!hasControl())return toast('先点击「我来操作」');if(canvas.width!==packetSize.width||canvas.height!==packetSize.height)return toast('画面正在调整，请稍候');if(pointer!==null||event.button!==0)return;event.preventDefault();canvas.focus();canvas.setPointerCapture(event.pointerId);pointer=event.pointerId;send({type:'touch',action:0,...coordinates(event)});});
@@ -464,21 +490,32 @@ poll();if('VideoDecoder'in window)websocket();else{$('connect').disabled=true;to
 
 function openContinuationReview(task){
  const dialog=element('dialog');const form=element('form');
- form.append(element('h2','','人工阶段检查'),element('p','',task.title),element('pre','',task.checkpoint||'尚无进度记录'),element('pre','',task.result||'尚无结果记录'));
+ form.append(element('h2','','检查并续接原任务'),element('p','',task.title),element('pre','',task.checkpoint||'尚无进度记录'),element('pre','',task.result||'尚无结果记录'));
  form.append(element('p','',`累计调用 ${task.continuation.total_calls}；未确认发送：${task.pending_delivery||'无记录（仍需检查最后动作）'}`));
  function field(label,tag,type,value){const row=element('label','',label);const input=element(tag);if(type)input.type=type;input.required=true;if(value!==undefined)input.value=value;row.append(input);form.append(row);return input;}
  const note=field('检查结论（已确认进度、最后动作及不确定项）','textarea');note.maxLength=2000;
  const scope=field('仅本阶段的范围与停止条件','textarea');scope.maxLength=2000;
+ const mode=field('续接方式','select');
+ for(const [value,label] of [['whole_task','整项剩余任务（到截止时间，无半小时续批）'],['stage','有限阶段（30分钟）']]){const option=element('option','',label);option.value=value;option.disabled=value==='whole_task'&&!Array.isArray(task.deliveries);mode.append(option);}
+ mode.value=Array.isArray(task.deliveries)?'whole_task':'stage';
+ const original=(task.reviews||[]).find(r=>r.kind==='whole_task');
+ const limits=task.task_limits||{};
+ const totalCalls=field('累计调用上限（包含已经使用的调用）','input','number',limits.call_ceiling??original?.ceiling??'');totalCalls.min=task.continuation.total_calls+2;totalCalls.max=task.continuation.total_calls+100000;
+ const totalAttempts=field('累计发送尝试上限（包含已发送、未送达和未确认）','input','number',limits.delivery_ceiling??original?.max_deliveries??'');totalAttempts.min=task.deliveries?.length||0;totalAttempts.max=(task.deliveries?.length||0)+1000;
+ const deadline=field('截止时间（'+Intl.DateTimeFormat().resolvedOptions().timeZone+'，最长24小时）','input','datetime-local');
  const budget=field('本阶段调用上限（2–200）','input','number','200');budget.min=2;budget.max=200;
  const count=field('本阶段发送项上限（0–20，0禁止发送）','input','number','0');count.min=0;count.max=20;
+ const remaining=element('p','note');form.append(remaining);
+ function updateMode(){const whole=mode.value==='whole_task';for(const input of [totalCalls,totalAttempts,deadline]){input.disabled=!whole;input.parentElement.hidden=!whole;}for(const input of [budget,count]){input.disabled=whole;input.parentElement.hidden=whole;}remaining.textContent=whole?`已用 ${task.continuation.total_calls} 次调用、${task.deliveries.length} 次发送尝试；本次只批准累计上限减去已用部分。人工接管或暂停仍立即撤权。`:'有限阶段不会修改整项累计限制。';}
+ mode.onchange=updateMode;updateMode();
  const progress=field('我已检查已有进度与去重记录','input','checkbox');
  const uncertainty=field('我已检查最后动作；未确认发送只允许先核验，不重发','input','checkbox');
  const error=element('p','receipt-unresolved');form.append(error);
- const approve=element('button','primary','批准此有限阶段');approve.type='submit';
+ const approve=element('button','primary','批准续接');approve.type='submit';
  const cancel=element('button','','取消');cancel.type='button';cancel.onclick=()=>dialog.close();form.append(approve,cancel);
  const generation=state.generation, version=task.continuation.version;
  form.onsubmit=async event=>{event.preventDefault();approve.disabled=true;
-  try{state=await api('control',{action:'review_approve',id:task.id,expected_generation:generation,review_version:version,review_note:note.value,scope:scope.value,budget:Number(budget.value),max_deliveries:Number(count.value),checked_progress:progress.checked,checked_uncertainty:uncertainty.checked});render();dialog.close();toast('有限阶段已批准；仍由你控制手机，交回后原助手先观察。');}
+  try{state=await api('control',{action:'review_approve',id:task.id,expected_generation:generation,review_version:version,review_note:note.value,scope:scope.value,mode:mode.value,...(mode.value==='whole_task'?{total_max_calls:Number(totalCalls.value),total_max_deliveries:Number(totalAttempts.value),expires_at:new Date(deadline.value).getTime()/1000}:{budget:Number(budget.value),max_deliveries:Number(count.value)}),checked_progress:progress.checked,checked_uncertainty:uncertainty.checked});render();dialog.close();toast('续接已批准；仍由你控制手机，交回后原助手先观察。');}
   catch(e){error.textContent=e.message+'。若状态变化，请关闭并重新检查。';approve.disabled=false;}
  };
  dialog.append(form);dialog.addEventListener('close',()=>dialog.remove());document.body.append(dialog);dialog.showModal();

@@ -1,0 +1,82 @@
+[
+  {
+    "node": 7,
+    "view": "com.ss.android.ugc.aweme:id/isy",
+    "class": "android.widget.LinearLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      12,
+      245,
+      402,
+      499
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 12,
+    "view": "com.ss.android.ugc.aweme:id/f7a",
+    "class": "android.widget.Button",
+    "text": "null",
+    "description": "不保存返回",
+    "bounds": [
+      12,
+      246,
+      402,
+      372
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 14,
+    "view": "com.ss.android.ugc.aweme:id/f7a",
+    "class": "android.widget.Button",
+    "text": "null",
+    "description": "存草稿",
+    "bounds": [
+      12,
+      373,
+      402,
+      499
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 17,
+    "view": "com.ss.android.ugc.aweme:id/poi",
+    "class": "android.widget.TextView",
+    "text": "不保存返回",
+    "description": "null",
+    "bounds": [
+      120,
+      281,
+      363,
+      337
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 19,
+    "view": "com.ss.android.ugc.aweme:id/poi",
+    "class": "android.widget.TextView",
+    "text": "存草稿",
+    "description": "null",
+    "bounds": [
+      120,
+      408,
+      363,
+      464
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  }
+]

@@ -1,0 +1,1925 @@
+{
+"source": "device-a Douyin 31.7.1 image-edit page, zero-send probe 2026-12-03 (first 120 visible nodes)",
+"nodes": [
+{
+"node": 0,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2400
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 1,
+"view": null,
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 2,
+"view": "android:id/navigationBarBackground",
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2341,
+1080,
+2400
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 3,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 4,
+"view": "com.ss.android.ugc.aweme:id/action_bar_root",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 5,
+"view": "android:id/content",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 6,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 7,
+"view": "m.l.plugin.tools_plugin:id/infini_root_scene_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 8,
+"view": "m.l.plugin.tools_plugin:id/infini_touch_forbid",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 9,
+"view": "m.l.plugin.tools_plugin:id/infini_container_main_biz",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 10,
+"view": "m.l.plugin.tools_plugin:id/infini_windows_dealer",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 11,
+"view": "m.l.plugin.tools_plugin:id/edit_page_container",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 12,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 13,
+"view": "m.l.plugin.tools_plugin:id/aigc_loading_scene_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 14,
+"view": "m.l.plugin.tools_plugin:id/ai_image_expand_layout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 15,
+"view": "m.l.plugin.tools_plugin:id/edit_preview_gesture_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 16,
+"view": "m.l.plugin.tools_plugin:id/third_part_group_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 17,
+"view": "m.l.plugin.tools_plugin:id/edit_ratio_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 18,
+"view": "m.l.plugin.tools_plugin:id/edit_image_template_layout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 19,
+"view": "m.l.plugin.tools_plugin:id/container_tag_panel_for_infini",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 20,
+"view": "m.l.plugin.tools_plugin:id/container_music_beat_debug",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 21,
+"view": "m.l.plugin.tools_plugin:id/container_note_next_button",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 22,
+"view": "m.l.plugin.tools_plugin:id/container_template_loading_component",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 23,
+"view": "m.l.plugin.tools_plugin:id/edit_red_packet_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 24,
+"view": "m.l.plugin.tools_plugin:id/container_share_to_story",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 25,
+"view": "m.l.plugin.tools_plugin:id/container_filter_panel",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 26,
+"view": "m.l.plugin.tools_plugin:id/container_audio_effect_panel",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 27,
+"view": "m.l.plugin.tools_plugin:id/container_beauty_panel",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 28,
+"view": "m.l.plugin.tools_plugin:id/ai_text_to_image_reedit_entrance",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 29,
+"view": "m.l.plugin.tools_plugin:id/pixel_template_loading_scene_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 30,
+"view": "m.l.plugin.tools_plugin:id/container_music_panel",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 31,
+"view": "m.l.plugin.tools_plugin:id/container_image_adjust",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 32,
+"view": "m.l.plugin.tools_plugin:id/container_effect",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 33,
+"view": "m.l.plugin.tools_plugin:id/container_change_template",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 34,
+"view": "m.l.plugin.tools_plugin:id/container_general_template",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 35,
+"view": "m.l.plugin.tools_plugin:id/user_guide_layout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 36,
+"view": "m.l.plugin.tools_plugin:id/edit_loading_layout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 37,
+"view": "m.l.plugin.tools_plugin:id/container_duel_adjust_audio",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 38,
+"view": "m.l.plugin.tools_plugin:id/container_unify_editor",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 39,
+"view": "m.l.plugin.tools_plugin:id/edit_brush_layout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 40,
+"view": "m.l.plugin.tools_plugin:id/container_smart_beauty",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 41,
+"view": "m.l.plugin.tools_plugin:id/container_live_photo",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 42,
+"view": "m.l.plugin.tools_plugin:id/edit_eraser_layout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 43,
+"view": "m.l.plugin.tools_plugin:id/container_debug_view",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 44,
+"view": "m.l.plugin.tools_plugin:id/container_sticker_panel",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 45,
+"view": "m.l.plugin.tools_plugin:id/container_subtitle_panel",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 46,
+"view": "m.l.plugin.tools_plugin:id/container_tag_panel",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 47,
+"view": "m.l.plugin.tools_plugin:id/edit_tool_bar_optimize_layout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 48,
+"view": "m.l.plugin.tools_plugin:id/container_music_entrance",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+125,
+1080,
+613
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 49,
+"view": "m.l.plugin.tools_plugin:id/container_title_bar",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+130,
+113,
+228
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 50,
+"view": "m.l.plugin.tools_plugin:id/container_thumbs",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1795,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 51,
+"view": "m.l.plugin.tools_plugin:id/fl_slide_effect_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2048,
+1080,
+2202
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 52,
+"view": "m.l.plugin.tools_plugin:id/container_edit_tool_bar",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2202,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 53,
+"view": "com.ss.android.ugc.aweme:id/nz+",
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 54,
+"view": "m.l.plugin.tools_plugin:id/surface_companion_view",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 55,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 56,
+"view": "m.l.plugin.tools_plugin:id/layout_sticker_extra_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 57,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 58,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 59,
+"view": "m.l.plugin.tools_plugin:id/toolbar_root_view_id",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+802,
+122,
+1070,
+2022
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 60,
+"view": "m.l.plugin.tools_plugin:id/rl_music_container",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+156,
+125,
+924,
+232
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 61,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+130,
+113,
+228
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 62,
+"view": null,
+"class": "android.widget.RelativeLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1795,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 63,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2048,
+1080,
+2202
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 64,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2202,
+1080,
+2314
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 65,
+"view": "m.l.plugin.tools_plugin:id/infini_window_companion_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 66,
+"view": "m.l.plugin.tools_plugin:id/layout_sticker_extra",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 67,
+"view": "m.l.plugin.tools_plugin:id/subtitle_scene_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 68,
+"view": "m.l.plugin.tools_plugin:id/edit_sticker_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 69,
+"view": "m.l.plugin.tools_plugin:id/toolbar_permanent_item_container_id",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+923,
+122,
+1070,
+460
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 70,
+"view": "m.l.plugin.tools_plugin:id/toolbar_scroll_view_id",
+"class": "android.widget.ScrollView",
+"text": null,
+"description": null,
+"bounds": [
+923,
+460,
+1070,
+1215
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 71,
+"view": "m.l.plugin.tools_plugin:id/toolbar_more_item_container_id",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+923,
+1215,
+1070,
+1366
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 72,
+"view": "m.l.plugin.tools_plugin:id/v_music_container_inner",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+156,
+125,
+924,
+232
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 73,
+"view": "com.ss.android.ugc.aweme:id/9_",
+"class": "android.widget.ImageView",
+"text": null,
+"description": "返回",
+"bounds": [
+15,
+130,
+113,
+228
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 74,
+"view": "m.l.plugin.tools_plugin:id/fake_thumbnail_view",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1795,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 75,
+"view": "m.l.plugin.tools_plugin:id/image_thumbnail_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1795,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 76,
+"view": "m.l.plugin.tools_plugin:id/infini_slide_group_entrance",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2048,
+1080,
+2202
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 77,
+"view": "m.l.plugin.tools_plugin:id/infini_quick_publish",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+20,
+2207,
+530,
+2314
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 78,
+"view": "m.l.plugin.tools_plugin:id/fl_next_step",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+550,
+2207,
+1060,
+2314
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 79,
+"view": "m.l.plugin.tools_plugin:id/multi_dit_sticker_container_id",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 80,
+"view": "m.l.plugin.tools_plugin:id/info_sticker_touch_layer",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 81,
+"view": "m.l.plugin.tools_plugin:id/scene_edit_sticker_version_two",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 82,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+122,
+1070,
+273
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 83,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+273,
+1070,
+424
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 84,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+424,
+1070,
+460
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 85,
+"view": "m.l.plugin.tools_plugin:id/toolbar_scroll_item_container_id",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+923,
+460,
+1070,
+1215
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 86,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+1215,
+1070,
+1366
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 87,
+"view": "m.l.plugin.tools_plugin:id/v_choose_music_content_container",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+156,
+125,
+817,
+232
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 88,
+"view": "m.l.plugin.tools_plugin:id/v_delete_music",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": "删除",
+"bounds": [
+817,
+125,
+924,
+232
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 89,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2048,
+1080,
+2202
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 90,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+20,
+2207,
+530,
+2314
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 91,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+550,
+2207,
+1060,
+2314
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 92,
+"view": "m.l.plugin.tools_plugin:id/sticker_ratio_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 93,
+"view": "m.l.plugin.tools_plugin:id/time_edit_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 94,
+"view": "m.l.plugin.tools_plugin:id/pin_edit_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 95,
+"view": "m.l.plugin.tools_plugin:id/read_text_effect_layout_layer",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 96,
+"view": "m.l.plugin.tools_plugin:id/new_sticker_edit_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 97,
+"view": "m.l.plugin.tools_plugin:id/info_sticker_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 98,
+"view": "m.l.plugin.tools_plugin:id/tv_sticker_hint_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 99,
+"view": "m.l.plugin.tools_plugin:id/sticker_foundation_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 100,
+"view": "m.l.plugin.tools_plugin:id/project_sticker_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+115,
+1080,
+2190
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 101,
+"view": "m.l.plugin.tools_plugin:id/btn_tool_iv_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+972,
+139,
+1050,
+217
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 102,
+"view": "com.ss.android.ugc.aweme:id/pcc",
+"class": "android.widget.TextView",
+"text": "设置",
+"description": null,
+"bounds": [
+984,
+217,
+1038,
+256
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 103,
+"view": "m.l.plugin.tools_plugin:id/btn_tool_iv_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+972,
+290,
+1050,
+368
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 104,
+"view": "com.ss.android.ugc.aweme:id/pcc",
+"class": "android.widget.TextView",
+"text": "分享",
+"description": null,
+"bounds": [
+984,
+368,
+1038,
+407
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 105,
+"view": "m.l.plugin.tools_plugin:id/btn_tool_iv_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+972,
+441,
+1050,
+443
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 106,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+460,
+1070,
+611
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 107,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+611,
+1070,
+762
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 108,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+762,
+1070,
+913
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 109,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+913,
+1070,
+1064
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 110,
+"view": "com.ss.android.ugc.aweme:id/olk",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+923,
+1064,
+1070,
+1215
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 111,
+"view": "m.l.plugin.tools_plugin:id/btn_tool_iv_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+972,
+1232,
+1050,
+1310
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 112,
+"view": "com.ss.android.ugc.aweme:id/pcc",
+"class": "android.widget.TextView",
+"text": "更多",
+"description": null,
+"bounds": [
+984,
+1310,
+1038,
+1349
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 113,
+"view": "m.l.plugin.tools_plugin:id/fl_edit_music_ic_container",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+195,
+154,
+244,
+203
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 114,
+"view": "m.l.plugin.tools_plugin:id/tv_choose_music",
+"class": "android.widget.TextView",
+"text": "@示例音乐人创作的原声-示例音乐人",
+"description": "选择音乐，按钮",
+"bounds": [
+251,
+125,
+768,
+232
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 115,
+"view": "com.ss.android.ugc.aweme:id/divider",
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+817,
+125,
+819,
+232
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 116,
+"view": "m.l.plugin.tools_plugin:id/iv_delete_music",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+834,
+142,
+907,
+215
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 117,
+"view": "m.l.plugin.tools_plugin:id/img_slide_effect_entrance",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+370,
+2048,
+711,
+2126
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 118,
+"view": "m.l.plugin.tools_plugin:id/quick_publish_content",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+169,
+2233,
+381,
+2289
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 119,
+"view": "com.ss.android.ugc.aweme:id/jdg",
+"class": "android.widget.TextView",
+"text": "下一步",
+"description": "下一步",
+"bounds": [
+735,
+2233,
+876,
+2289
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+}
+]
+}

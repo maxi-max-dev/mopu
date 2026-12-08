@@ -1,7 +1,10 @@
 """Share existing private state across both command names; never silently fork it."""
 from pathlib import Path
+import os
 
 def default_state(home=None):
+    if home is None and os.environ.get('MOPU_STATE'):
+        return Path(os.environ['MOPU_STATE'])
     root = Path(home) if home is not None else Path.home()
     legacy = root / '.local/share/phone-harness'
     current = root / '.local/share/mopu'

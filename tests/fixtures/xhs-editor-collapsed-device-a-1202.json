@@ -1,0 +1,171 @@
+{
+  "source": "evidence-1202/xhs-editor-observe.json (assistant observation after body input)",
+  "nodes": [
+    {
+      "node": 7,
+      "bounds": [
+        0,
+        0,
+        720,
+        1244
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "view": "com.xingin.xhs:id/capaLCBPostRoot"
+    },
+    {
+      "node": 12,
+      "bounds": [
+        0,
+        0,
+        720,
+        1125
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": true,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "view": "com.xingin.xhs:id/capaLCBScrollView"
+    },
+    {
+      "node": 16,
+      "bounds": [
+        15,
+        1,
+        89,
+        75
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "description": "返回",
+      "view": "com.xingin.xhs:id/capaCancelBtn"
+    },
+    {
+      "node": 17,
+      "bounds": [
+        558,
+        17,
+        702,
+        59
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "存草稿",
+      "view": "com.xingin.xhs:id/capaTopSaveDraftBtn"
+    },
+    {
+      "node": 18,
+      "bounds": [
+        24,
+        1143,
+        238,
+        1203
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "view": "com.xingin.xhs:id/capaDailyMomentBtn"
+    },
+    {
+      "node": 19,
+      "bounds": [
+        250,
+        1143,
+        696,
+        1203
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "发笔记",
+      "view": "com.xingin.xhs:id/capaBigPostBtn"
+    },
+    {
+      "node": 21,
+      "bounds": [
+        54,
+        1155,
+        144,
+        1191
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "发日常",
+      "view": "com.xingin.xhs:id/capaDailyMomentTitle"
+    },
+    {
+      "node": 22,
+      "bounds": [
+        150,
+        1161,
+        220,
+        1185
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "3 天可见",
+      "view": "com.xingin.xhs:id/capaDailyMomentSubtitle"
+    },
+    {
+      "node": 25,
+      "bounds": [
+        0,
+        0,
+        720,
+        1125
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": true,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "view": "com.xingin.xhs:id/editContentScrollView"
+    },
+    {
+      "node": 27,
+      "bounds": [
+        0,
+        0,
+        720,
+        1125
+      ],
+      "clickable": true,
+      "editable": true,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "示例正文，只用于核对编辑器控件。\n\n这里是一段虚构说明，没有真实人物、账号或稿件。\n\n控件识别只看节点结构。",
+      "view": "com.xingin.xhs:id/postNoteEditContentView"
+    }
+  ]
+}

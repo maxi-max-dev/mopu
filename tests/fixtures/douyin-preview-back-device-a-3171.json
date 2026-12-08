@@ -1,0 +1,82 @@
+[
+  {
+    "node": 11,
+    "view": "m.l.plugin.tools_plugin:id/edit_page_container",
+    "class": "android.view.ViewGroup",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      0,
+      0,
+      1080,
+      2341
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 73,
+    "view": "com.ss.android.ugc.aweme:id/9_",
+    "class": "android.widget.ImageView",
+    "text": "null",
+    "description": "返回",
+    "bounds": [
+      15,
+      130,
+      113,
+      228
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 77,
+    "view": "m.l.plugin.tools_plugin:id/infini_quick_publish",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      20,
+      2207,
+      530,
+      2314
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 78,
+    "view": "m.l.plugin.tools_plugin:id/fl_next_step",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      550,
+      2207,
+      1060,
+      2314
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 119,
+    "view": "com.ss.android.ugc.aweme:id/jdg",
+    "class": "android.widget.TextView",
+    "text": "下一步",
+    "description": "下一步",
+    "bounds": [
+      735,
+      2233,
+      876,
+      2289
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  }
+]

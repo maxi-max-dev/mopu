@@ -4,5 +4,15 @@
   "scrcpy_server": "/absolute/path/to/scrcpy-5.0.1/scrcpy-server",
   "backend_command": ["/absolute/path/to/node", "/absolute/path/to/mobile-mcp/node_modules/@mobilenext/mobile-mcp/lib/index.js"],
   "operation_lock": "/absolute/path/to/shared-phone-operation.lock",
-  "port": 0
+  "port": 0,
+  "publish_account_label": "YOUR_PUBLISH_ACCOUNT_LABEL",
+  "daily_scheduler_path": "local/daily-scheduler",
+  "multiscreen_bridge_authority": "content://dev.mopu.multiscreen.bridge",
+  "multiscreen_bridge_package": "dev.mopu.multiscreen",
+  "vendor_calculator_package": "com.vendor.cn.calculator",
+  "blocked_component_prefixes": ["com.vendor.private/"],
+  "recruitment_platforms": [
+    {"package": "com.example.recruit.a", "platform": "招聘平台 A", "launcher_label": "招聘平台 A"},
+    {"package": "com.example.recruit.b", "platform": "招聘平台 B", "launcher_label": "招聘平台 B"}
+  ]
 }

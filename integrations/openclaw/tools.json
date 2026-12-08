@@ -1,7 +1,134 @@
 [
   {
+    "name": "phone_delivery_skip",
+    "description": "Resolve ONLY the current pending delivery after a NEW explicit user instruction accepting unknown outcome and no retry. Requires stopped execution, original task identity, fresh generation/digest, exact key, actual authorization wording/source/time and unique ID. Preserves uncertain outcome, attempts and global duplicate protection; does not count success, grant control, resume or extend budget. Same request is idempotent.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "authorization_id": {
+          "type": "string"
+        },
+        "user_authorization": {
+          "type": "string"
+        },
+        "authorization_source": {
+          "type": "string"
+        },
+        "authorization_issued_at": {
+          "type": "number"
+        },
+        "expected_generation": {
+          "type": "integer"
+        },
+        "review_version": {
+          "type": "string"
+        },
+        "accept_unknown": {
+          "type": "boolean"
+        },
+        "never_retry": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "task_id",
+        "key",
+        "authorization_id",
+        "user_authorization",
+        "authorization_source",
+        "authorization_issued_at",
+        "expected_generation",
+        "review_version",
+        "accept_unknown",
+        "never_retry"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phone_resume",
+    "description": "Resume your stopped ORIGINAL task after a current explicit user instruction in chat, without a second console click. Requires authorization wording/source, a unique ID, fresh session generation and task review digest, checked progress/uncertainty, cumulative call/attempt caps and absolute UTC epoch deadline (up to 24h). Trusted assistant attestation, not independent proof of consent. Counts/pending/history persist. Repeated identical request only returns receipt and NEVER reclaims after human takeover. Do not auto-create new authorization IDs after takeover. Then phone_wait and fresh observe; pending sends must be reconciled, never replayed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "authorization_id": {
+          "type": "string"
+        },
+        "user_authorization": {
+          "type": "string"
+        },
+        "authorization_source": {
+          "type": "string"
+        },
+        "authorization_issued_at": {
+          "type": "number"
+        },
+        "expected_generation": {
+          "type": "integer"
+        },
+        "review_version": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "review_note": {
+          "type": "string"
+        },
+        "checked_progress": {
+          "type": "boolean"
+        },
+        "checked_uncertainty": {
+          "type": "boolean"
+        },
+        "total_max_calls": {
+          "type": "integer"
+        },
+        "total_max_deliveries": {
+          "type": "integer"
+        },
+        "expires_at": {
+          "type": "number"
+        },
+        "execution_mode": {
+          "type": "string",
+          "enum": [
+            "main",
+            "background"
+          ]
+        }
+      },
+      "required": [
+        "task_id",
+        "authorization_id",
+        "user_authorization",
+        "authorization_source",
+        "authorization_issued_at",
+        "expected_generation",
+        "review_version",
+        "scope",
+        "review_note",
+        "checked_progress",
+        "checked_uncertainty",
+        "total_max_calls",
+        "total_max_deliveries",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "phone_start",
-    "description": "Start or renew ONE user-authorized whole task. Idle phone is selected atomically; no manual queue clicks. Supply the current user wording, unique authorization_id, total call and outgoing-attempt budgets. Reuse task_id to continue existing work. Repeating the same request returns its receipt, never reactivates revoked control. Then phone_wait and observe. Does not start an AI model.",
+    "description": "Start or renew ONE user-authorized whole task. For a current direct chat authorization, supply authorization_source and fresh expected_generation to select the idle phone without a console handoff. Otherwise intake_open must already be true. Never reuse prior authorization after human takeover. Takeover closes intake. Historic stopped tasks do not reserve the phone; uncertain sends remain protected. Supply the current user wording, unique authorization_id, call and outgoing-attempt allowances for THIS grant. On continuation max_calls and max_deliveries are ADDITIONAL stage allowances, not lifetime totals: subtract cumulative calls and ALL prior send attempts from the user-authorized task caps first. duration_seconds starts now; bound it by the authorized absolute deadline. Use phone_wait for an existing valid grant, never renew it automatically. Reuse task_id to continue existing work. Repeating the same request returns its receipt, never reactivates revoked control. Then phone_wait and observe. Does not start an AI model.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -13,6 +140,15 @@
         },
         "task_id": {
           "type": "string"
+        },
+        "authorization_source": {
+          "type": "string"
+        },
+        "authorization_issued_at": {
+          "type": "number"
+        },
+        "expected_generation": {
+          "type": "integer"
         },
         "user_authorization": {
           "type": "string",
@@ -45,8 +181,7 @@
           "enum": [
             "main",
             "background"
-          ],
-          "default": "main"
+          ]
         }
       },
       "required": [
@@ -158,7 +293,7 @@
   },
   {
     "name": "phone_wait",
-    "description": "Wait up to 20 seconds for your next task and exclusive phone control. If waiting, stop phone actions and wait again when appropriate. After a new lease always observe before acting.",
+    "description": "Wait up to 20 seconds for your next task and exclusive phone control. If waiting, stop phone actions and wait again when appropriate. If reason.code is reconnecting, the USB link dropped during your whole-task grant: keep this turn alive and call phone_wait again after retry_after seconds; the grant survives up to grace_seconds. After a new lease always observe before acting and confirm any pending delivery first.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -198,7 +333,7 @@
   },
   {
     "name": "phone_step",
-    "description": "Execute ONE authorized input with checkpoint and fresh readback. Requires a current screen observation ID. No input retries. Choose screenshot for custom editors/webviews; expected_text is only a substring diagnostic, not task verification.",
+    "description": "Execute ONE authorized input with checkpoint and fresh readback. Omit observation_id and the broker observes the screen itself first, so one call is one round trip; progress and next_action fall back to the saved checkpoint. No input retries. Choose screenshot for custom editors/webviews; expected_text is only a substring diagnostic, not task verification.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -279,10 +414,7 @@
         }
       },
       "required": [
-        "name",
-        "observation_id",
-        "progress",
-        "next_action"
+        "name"
       ],
       "additionalProperties": false
     }
@@ -483,7 +615,167 @@
   },
   {
     "name": "phone_multiscreen",
-    "description": "Explicit model-backed multiscreen start/status/stop, owned-display list and yield-only single/all takeover. Handback is human-only; parent lease revocation stops all work.",
+    "description": "Explicit model-backed multiscreen start/status/stop, owned-display list and yield-only single/all takeover. Handback is human-only; parent lease revocation stops all work. After natural lease expiry, phone_wait on the SAME task, then list/status to confirm old job cleanup and start_manual to recreate display resources under the new lease; use new job/display/observation IDs. This does not create a new phone task or reset its budget. Use phone_heartbeat during active non-phone analysis to keep the existing lease. screenshot returns image_base64 plus a 30-second visual observation. catalog lists installed launchable components. start_manual assigns 1–6 distinct installed apps. list returns free_slots. Optional preferred_slots falls back to free slots. step open_app reopens the assigned app. step home opens secondary HOME, apps opens the device-resolved ALL_APPS launcher, and back returns on the owned display. Use apps then screenshot and swipe to find installed app icons. screenshot refreshes the video keyframe before reading, including static screens. tap needs screenshot observation, fresh node and x/y inside its bounds; swipe needs screenshot and x/y/end_x/end_y. Observe after every input; no replay. Launcher nodes are allowed alongside the assigned app; send still requires candidate and delivery ledger.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "start",
+            "start_manual",
+            "catalog",
+            "status",
+            "stop",
+            "list",
+            "takeover",
+            "takeover_all",
+            "observe",
+            "screenshot",
+            "step"
+          ]
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preferred_slots": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "uniqueItems": true,
+          "maxItems": 6
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "display": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "soak_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2400
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "step_action": {
+          "type": "string",
+          "enum": [
+            "click",
+            "text",
+            "ime_enter",
+            "scroll_forward",
+            "scroll_backward",
+            "tap",
+            "swipe",
+            "home",
+            "back",
+            "apps",
+            "open_app"
+          ]
+        },
+        "node": {
+          "type": "integer"
+        },
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "end_x": {
+          "type": "integer"
+        },
+        "end_y": {
+          "type": "integer"
+        },
+        "value": {
+          "type": "string"
+        },
+        "observation_id": {
+          "type": "string"
+        },
+        "input_kind": {
+          "type": "string",
+          "enum": [
+            "navigation",
+            "send"
+          ]
+        },
+        "delivery_key": {
+          "type": "string"
+        },
+        "candidate": {
+          "type": "object",
+          "description": "Required for send. Exact platform for the assigned package: 招聘平台 A or 招聘平台 B. Other apps use their authorized channel-specific send path. company and role must appear in the fresh display. Evidence and reviewed disqualifiers are checked by the shared index gate; never fabricate them.",
+          "properties": {
+            "platform": {
+              "type": "string",
+              "enum": [
+                "招聘平台 A",
+                "招聘平台 B"
+              ]
+            },
+            "delivery_key": {
+              "type": "string"
+            },
+            "company": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "job_observation_id": {
+              "type": "string"
+            },
+            "screen_evidence_ref": {
+              "type": "string"
+            },
+            "company_evidence": {
+              "type": "object",
+              "description": "Observed company facts, including observation_id and funding_stage/company_size/listed/foreign_enterprise/state_owned/recognized_brand as applicable."
+            },
+            "disqualifiers_reviewed": {
+              "type": "boolean"
+            },
+            "explicit_disqualifiers": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "history_reconsideration_reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "platform",
+            "delivery_key",
+            "company",
+            "role",
+            "disqualifiers_reviewed"
+          ]
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phone_publish",
+    "description": "Trusted publish worker entry for the two publishing channels (xhs/douyin) only. It does NOT take the exclusive whole-phone lease: a job-search agent can keep that lease while this runs. Server-side, the broker mints a display-scoped job authorization bound to an existing task, one route, one account, one manuscript hash and this batch's material hashes; the client never receives or widens it. Each route gets its own virtual display, its own observation scope and its own single-screen reclaim. The primary screen is never a fallback. One send per stable send_key, unknown outcomes are read back before anything else, and an unsupported control fails that channel instead of guessing. This does not change safety settings, does not run the primary screen file picker or clipboard, and is not verified on a real device.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -492,21 +784,319 @@
           "enum": [
             "start",
             "status",
-            "stop",
             "list",
-            "takeover",
-            "takeover_all"
+            "grant",
+            "revoke",
+            "open",
+            "observe",
+            "step",
+            "readback",
+            "reclaim",
+            "close",
+            "check_profile",
+            "import_materials",
+            "pick_material",
+            "compose",
+            "inspect_works",
+            "review_back",
+            "verify_work",
+            "cleanup_preview"
           ]
         },
-        "instruction": {
+        "task_id": {
           "type": "string"
         },
         "job_id": {
           "type": "string"
         },
-        "display": {
-          "type": "integer",
-          "minimum": 1
+        "preferred_slots": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "uniqueItems": true,
+          "maxItems": 6
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "xhs",
+              "douyin"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "xhs",
+            "douyin"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "publish",
+            "draft"
+          ]
+        },
+        "proof": {
+          "type": "object",
+          "properties": {
+            "payload": {
+              "type": "string"
+            },
+            "signature": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "payload",
+            "signature"
+          ],
+          "additionalProperties": false
+        },
+        "name": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "manuscript_sha256": {
+          "type": "string"
+        },
+        "grant_key": {
+          "type": "string"
+        },
+        "send_key": {
+          "type": "string"
+        },
+        "selected_materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "name",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 18
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "click",
+                  "text",
+                  "wait"
+                ]
+              },
+              "match": {
+                "type": "object",
+                "properties": {
+                  "view": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "field": {
+                "type": "string",
+                "enum": [
+                  "body",
+                  "title",
+                  "search"
+                ]
+              },
+              "seconds": {
+                "type": "number"
+              },
+              "send": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 40
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "click",
+            "text",
+            "wait",
+            "launch",
+            "scroll_forward",
+            "scroll_backward",
+            "xhs_resume_back"
+          ]
+        },
+        "node": {
+          "type": "integer"
+        },
+        "snapshot": {
+          "type": "string"
+        },
+        "observed_target": {
+          "type": "object"
+        },
+        "value": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string",
+          "enum": [
+            "body",
+            "title",
+            "search"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "published",
+            "not_published",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10
+        },
+        "reason": {
+          "type": "string"
+        },
+        "force": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phone_script",
+    "description": "Record or replay a main-display navigation script under the current lease. begin(name, keyword), observe to pick a unique control, step(package,target,action_kind), then confirm(check) from the new screen. input focuses an EditText and uses the keyword. Confirm actual result rows, not just the query echo. Repeat then save. list and run(id,keyword) replay with fresh checks. Navigation only; outgoing or destructive actions require their normal dedicated path. On a stopped run inspect, never retry blindly.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "begin",
+            "status",
+            "observe",
+            "step",
+            "confirm",
+            "save",
+            "list",
+            "run",
+            "cancel"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "keyword": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "action_kind": {
+          "type": "string",
+          "enum": [
+            "tap",
+            "input",
+            "back"
+          ]
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "check": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
         }
       },
       "required": [

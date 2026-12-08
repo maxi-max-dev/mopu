@@ -14,10 +14,10 @@ from mopu.device import ALLOWED
 from mopu.contracts import explanation
 state = {
  'owner':'agent','current':'demo-a','generation':1,'settings':{'close_pauses':True},
- 'agents':[{'id':'demo-codex','name':'Codex','online':True},{'id':'demo-claude','name':'Claude','online':True},{'id':'demo-jarvis','name':'Jarvis','online':False}],
+ 'agents':[{'id':'demo-codex','name':'Codex','online':True},{'id':'demo-claude','name':'Claude','online':True},{'id':'demo-assistant','name':'Assistant','online':False}],
  'tasks':[
   {'id':'demo-a','agent':'demo-codex','agent_name':'Codex','title':'整理收藏中的阅读笔记','instruction':'示例任务：从收藏中提取主题和要点。','status':'running','action':'正在查看收藏列表 · 2 / 4','checkpoint':'已阅读两条示例笔记','result':''},
-  {'id':'demo-b','agent':'demo-jarvis','agent_name':'Jarvis','title':'查看今天的待办事项','instruction':'示例任务：检查待办事项，不修改内容。','status':'queued','action':'等待前一项完成','checkpoint':'','result':''},
+  {'id':'demo-b','agent':'demo-assistant','agent_name':'Assistant','title':'查看今天的待办事项','instruction':'示例任务：检查待办事项，不修改内容。','status':'queued','action':'等待前一项完成','checkpoint':'','result':''},
   {'id':'demo-c','agent':'demo-claude','agent_name':'Claude','title':'验证应用的登录流程','instruction':'示例任务：观察登录页，不输入凭据。','status':'queued','action':'等待手机控制权','checkpoint':'','result':''}],
  'events':[],
  'device':{'connected':True,'width':720,'height':1600,'error':None,'telemetry':{'panel':'off','panel_age':0},'health':{}}

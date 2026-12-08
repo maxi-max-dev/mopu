@@ -82,3 +82,27 @@ class PartialResultTests(unittest.IsolatedAsyncioTestCase):
    await asyncio.gather(*m.workers)
    result=await m.handle({'operation':'stop','job_id':j['id']},c.queue.task,'agent','valid')
    self.assertEqual(result['status'],'complete')
+
+class IslandHeartbeatTests(unittest.IsolatedAsyncioTestCase):
+ async def test_host_hold_sync_stops_with_lease(self):
+  from types import SimpleNamespace
+  from unittest.mock import AsyncMock
+  with tempfile.TemporaryDirectory() as tmp:
+   c=Mock();c.state_dir=Path(tmp);c.queue=Queue()
+   started=asyncio.Event()
+   class Live:
+    entered=True
+    screens=[SimpleNamespace(display=4),SimpleNamespace(display=5)]
+    bridge=AsyncMock()
+    async def run(self):started.set();await asyncio.Event().wait()
+    async def close(self):return {'verified':True}
+   backend=Live()
+   def factory(job,guard):job['_held']={4};return backend
+   m=MultiscreenJobs(c,factory)
+   j=await m.handle({'operation':'start','instruction':'island check'},c.queue.task,'agent','valid')
+   await started.wait()
+   self.assertEqual(backend.bridge.await_args.args,('heartbeat',{'held':[4]}))
+   c.queue.generation+=1
+   await asyncio.gather(*m.workers)
+   self.assertEqual(backend.bridge.await_count,1)
+   self.assertEqual(m.jobs[j['id']]['status'],'interrupted')

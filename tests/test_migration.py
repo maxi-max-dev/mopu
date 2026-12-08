@@ -34,7 +34,7 @@ class MigrationTests(unittest.TestCase):
             results=[]
             for module in ('mopu.cli','phone_harness.cli'):
                 code = 'import runpy; from pathlib import Path; from unittest.mock import patch; '+f'ctx=patch("pathlib.Path.home",return_value=Path({tmp!r})); ctx.start(); runpy.run_module({module!r},run_name="__main__")'
-                p=subprocess.run([sys.executable,'-c',code,'--state',str(state),'doctor'],capture_output=True,text=True)
+                p=subprocess.run([sys.executable,'-c',code,'--state',str(state),'doctor','--json'],capture_output=True,text=True)
                 self.assertEqual(p.returncode,1,p.stderr)
                 self.assertTrue(p.stdout, p.stderr)
                 results.append(json.loads(p.stdout))

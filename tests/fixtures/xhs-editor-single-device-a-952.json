@@ -1,0 +1,1605 @@
+{
+"source": "device-a XHS 9.52.0 zero-send probe 2026-12-03, one image",
+"nodes": [
+{
+"node": 0,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2400
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 1,
+"view": "com.xingin.xhs:id/swipe",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2400
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 2,
+"view": "android:id/navigationBarBackground",
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2341,
+1080,
+2400
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 3,
+"view": null,
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 4,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 5,
+"view": "com.xingin.xhs:id/action_bar_root",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 6,
+"view": "android:id/content",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 7,
+"view": "com.xingin.xhs:id/capaLCBPostRoot",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 8,
+"view": "com.xingin.xhs:id/capaLCBPostFullPageArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 9,
+"view": "com.xingin.xhs:id/ContentContainer",
+"class": "android.widget.RelativeLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2253
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 10,
+"view": "com.xingin.xhs:id/capaLCBPostTopArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+122
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 11,
+"view": "com.xingin.xhs:id/capaLCBPostArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2148,
+1080,
+2341
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 12,
+"view": "com.xingin.xhs:id/capaLCBScrollView",
+"class": "android.widget.ScrollView",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2060
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 13,
+"view": "com.xingin.xhs:id/capaTopBarContainer",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+122
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 14,
+"view": null,
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+2148,
+1080,
+2304
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 15,
+"view": "com.xingin.xhs:id/capaLCBPostMainLL",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+2060
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 16,
+"view": "com.xingin.xhs:id/capaCancelBtn",
+"class": "android.widget.ImageButton",
+"text": null,
+"description": "返回",
+"bounds": [
+24,
+20,
+106,
+102
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 17,
+"view": "com.xingin.xhs:id/capaTopSaveDraftBtn",
+"class": "android.widget.Button",
+"text": "存草稿",
+"description": null,
+"bounds": [
+842,
+27,
+1051,
+95
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 18,
+"view": "com.xingin.xhs:id/capaDailyMomentBtn",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+39,
+2177,
+385,
+2275
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 19,
+"view": "com.xingin.xhs:id/capaBigPostBtn",
+"class": "android.widget.Button",
+"text": "发笔记",
+"description": null,
+"bounds": [
+404,
+2177,
+1041,
+2275
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 20,
+"view": "com.xingin.xhs:id/capaLCBPostInnerTopArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+0,
+1080,
+122
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 21,
+"view": "com.xingin.xhs:id/capaLCBPostImageVideoArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+122,
+1080,
+360
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 22,
+"view": "com.xingin.xhs:id/dynamicLayout",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+360,
+1080,
+1556
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 23,
+"view": "com.xingin.xhs:id/capaLCBPostPoiArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1556,
+1080,
+1665
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 24,
+"view": "com.xingin.xhs:id/capaLCBPostPermissionArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1665,
+1080,
+1772
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 25,
+"view": "com.xingin.xhs:id/capaLCBPostComponentArea",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1772,
+1080,
+1879
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 26,
+"view": "com.xingin.xhs:id/capaLCBPostExtraFunctionAreaV2",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1879,
+1080,
+1986
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 27,
+"view": "com.xingin.xhs:id/divider_below_advance",
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+37,
+1986,
+1043,
+1987
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 28,
+"view": "com.xingin.xhs:id/capaLCBPostNoteDeclareContainer",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1987,
+1080,
+2060
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 29,
+"view": "com.xingin.xhs:id/capaDailyMomentTitle",
+"class": "android.widget.TextView",
+"text": "发日常",
+"description": null,
+"bounds": [
+88,
+2197,
+234,
+2255
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 30,
+"view": "com.xingin.xhs:id/capaDailyMomentSubtitle",
+"class": "android.widget.TextView",
+"text": "3 天可见",
+"description": null,
+"bounds": [
+244,
+2206,
+356,
+2245
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 31,
+"view": "com.xingin.xhs:id/imageNoteLayout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+122,
+1080,
+360
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 32,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+360,
+1080,
+482
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 33,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+482,
+1080,
+1356
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 34,
+"view": "com.xingin.xhs:id/postTopicContainer",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1356,
+1080,
+1448
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 35,
+"view": "com.xingin.xhs:id/postNotePlatformMenuView",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1448,
+1080,
+1556
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 36,
+"view": null,
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1556,
+1080,
+1665
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 37,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1665,
+1080,
+1772
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 38,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1772,
+1080,
+1879
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 39,
+"view": null,
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1879,
+1080,
+1986
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 40,
+"view": null,
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1987,
+1080,
+2060
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 41,
+"view": "com.xingin.xhs:id/imageRv",
+"class": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"description": null,
+"bounds": [
+0,
+122,
+1080,
+360
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 42,
+"view": "com.xingin.xhs:id/editTitleLayout",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+360,
+1080,
+482
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 43,
+"view": "com.xingin.xhs:id/editContentLayout",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+482,
+1080,
+1356
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 44,
+"view": "com.xingin.xhs:id/topDisplay",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1356,
+1080,
+1448
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 45,
+"view": "com.xingin.xhs:id/menuContentScrollView",
+"class": "android.widget.HorizontalScrollView",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1448,
+1041,
+1545
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 46,
+"view": "com.xingin.xhs:id/frameLayout",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+1017,
+1448,
+1041,
+1477
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 47,
+"view": "com.xingin.xhs:id/menuContentViewLine",
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+37,
+1555,
+1043,
+1556
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 48,
+"view": null,
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+37,
+1556,
+1043,
+1557
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 49,
+"view": "com.xingin.xhs:id/capaLCBPostChoosePoi",
+"class": "android.widget.RelativeLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1557,
+1080,
+1665
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 50,
+"view": "com.xingin.xhs:id/icon",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+39,
+1699,
+78,
+1738
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 51,
+"view": "com.xingin.xhs:id/textTitle",
+"class": "android.widget.TextView",
+"text": "公开可见",
+"description": "笔记公开可见",
+"bounds": [
+98,
+1690,
+234,
+1748
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 52,
+"view": "com.xingin.xhs:id/imageArrow",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+1002,
+1699,
+1041,
+1738
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 53,
+"view": "com.xingin.xhs:id/icon",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+39,
+1806,
+78,
+1845
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 54,
+"view": "com.xingin.xhs:id/textTitle",
+"class": "android.widget.TextView",
+"text": "添加组件",
+"description": "添加组件",
+"bounds": [
+98,
+1797,
+234,
+1855
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 55,
+"view": "com.xingin.xhs:id/imageArrow",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+1002,
+1806,
+1041,
+1845
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 56,
+"view": "com.xingin.xhs:id/icon",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+39,
+1913,
+78,
+1952
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 57,
+"view": "com.xingin.xhs:id/textTitle",
+"class": "android.widget.TextView",
+"text": "高级选项",
+"description": "高级选项",
+"bounds": [
+98,
+1904,
+234,
+1962
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 58,
+"view": "com.xingin.xhs:id/imageArrow",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+1002,
+1913,
+1041,
+1952
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 59,
+"view": "com.xingin.xhs:id/declareTv",
+"class": "android.widget.TextView",
+"text": "笔记内容声明",
+"description": null,
+"bounds": [
+39,
+2005,
+231,
+2060
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 60,
+"view": "com.xingin.xhs:id/declareIv",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+231,
+2029,
+255,
+2053
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 61,
+"view": "com.xingin.xhs:id/capaItemImage",
+"class": "android.widget.RelativeLayout",
+"text": null,
+"description": null,
+"bounds": [
+36,
+146,
+226,
+336
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 62,
+"view": "com.xingin.xhs:id/capa_add_image",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+240,
+146,
+430,
+336
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 63,
+"view": "com.xingin.xhs:id/editTitle",
+"class": "android.widget.EditText",
+"text": "示例笔记标题",
+"description": null,
+"bounds": [
+37,
+360,
+1080,
+482
+],
+"clickable": true,
+"editable": true,
+"scrollable": false
+},
+{
+"node": 64,
+"view": "com.xingin.xhs:id/editContentScrollView",
+"class": "android.widget.ScrollView",
+"text": null,
+"description": null,
+"bounds": [
+0,
+482,
+1080,
+1356
+],
+"clickable": false,
+"editable": false,
+"scrollable": true
+},
+{
+"node": 65,
+"view": null,
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1356,
+1080,
+1448
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 66,
+"view": "com.xingin.xhs:id/menuContentView",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1448,
+548,
+1545
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 67,
+"view": "com.xingin.xhs:id/poiContainer",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1557,
+1080,
+1665
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 68,
+"view": "com.xingin.xhs:id/imageContainer",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+36,
+146,
+226,
+336
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 69,
+"view": "com.xingin.xhs:id/editContentContainer",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+482,
+1080,
+1356
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 70,
+"view": "com.xingin.xhs:id/topicList",
+"class": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1356,
+1080,
+1448
+],
+"clickable": false,
+"editable": false,
+"scrollable": true
+},
+{
+"node": 71,
+"view": "com.xingin.xhs:id/tvTopic",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+39,
+1448,
+198,
+1516
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 72,
+"view": "com.xingin.xhs:id/tvAtUser",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+218,
+1448,
+374,
+1516
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 73,
+"view": "com.xingin.xhs:id/interactComponentInput",
+"class": "android.widget.RelativeLayout",
+"text": null,
+"description": null,
+"bounds": [
+394,
+1448,
+548,
+1516
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 74,
+"view": "com.xingin.xhs:id/poiTitle",
+"class": "android.view.ViewGroup",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1557,
+1080,
+1664
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 75,
+"view": "com.xingin.xhs:id/recomPoiRVLine",
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+37,
+1664,
+1043,
+1665
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 76,
+"view": "com.xingin.xhs:id/image",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+36,
+146,
+226,
+336
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 77,
+"view": null,
+"class": "android.view.View",
+"text": null,
+"description": null,
+"bounds": [
+36,
+146,
+226,
+336
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 78,
+"view": "com.xingin.xhs:id/postNoteEditContentView",
+"class": "android.widget.EditText",
+"text": "合成测试素材，仅核对相册、编辑器和发布控件，不会发布。",
+"description": null,
+"bounds": [
+0,
+482,
+1080,
+1356
+],
+"clickable": true,
+"editable": true,
+"scrollable": false
+},
+{
+"node": 79,
+"view": "com.xingin.xhs:id/item_root_view",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+0,
+1356,
+279,
+1439
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 80,
+"view": "com.xingin.xhs:id/item_root_view",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+279,
+1356,
+576,
+1439
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 81,
+"view": "com.xingin.xhs:id/item_root_view",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+576,
+1356,
+836,
+1439
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 82,
+"view": "com.xingin.xhs:id/item_root_view",
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+836,
+1356,
+1080,
+1439
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 83,
+"view": "com.xingin.xhs:id/icon_topic_flag",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+63,
+1465,
+97,
+1499
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 84,
+"view": "com.xingin.xhs:id/topic_tv",
+"class": "android.widget.TextView",
+"text": "话题",
+"description": null,
+"bounds": [
+106,
+1453,
+198,
+1511
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 85,
+"view": "com.xingin.xhs:id/icon_at_flag",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+240,
+1465,
+274,
+1499
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 86,
+"view": "com.xingin.xhs:id/at_tv",
+"class": "android.widget.TextView",
+"text": "用户",
+"description": null,
+"bounds": [
+282,
+1453,
+374,
+1511
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 87,
+"view": "com.xingin.xhs:id/interactComponentContainer",
+"class": "android.widget.LinearLayout",
+"text": null,
+"description": null,
+"bounds": [
+394,
+1448,
+548,
+1516
+],
+"clickable": true,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 88,
+"view": "com.xingin.xhs:id/notePoi",
+"class": "android.widget.TextView",
+"text": "标记地点",
+"description": "标记地点",
+"bounds": [
+39,
+1557,
+963,
+1664
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 89,
+"view": "com.xingin.xhs:id/capaImageview",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+1002,
+1591,
+1041,
+1630
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 90,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+38,
+1356,
+279,
+1439
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 91,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+298,
+1356,
+576,
+1439
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 92,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+595,
+1356,
+836,
+1439
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 93,
+"view": null,
+"class": "android.widget.FrameLayout",
+"text": null,
+"description": null,
+"bounds": [
+855,
+1356,
+1080,
+1439
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 94,
+"view": "com.xingin.xhs:id/interactComponentIv",
+"class": "android.widget.ImageView",
+"text": null,
+"description": null,
+"bounds": [
+414,
+1465,
+448,
+1499
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 95,
+"view": "com.xingin.xhs:id/interactComponentTv",
+"class": "android.widget.TextView",
+"text": "投票",
+"description": null,
+"bounds": [
+456,
+1453,
+548,
+1511
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 96,
+"view": "com.xingin.xhs:id/testText",
+"class": "android.widget.TextView",
+"text": "#我的色彩之旅",
+"description": null,
+"bounds": [
+62,
+1373,
+255,
+1422
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 97,
+"view": "com.xingin.xhs:id/testText",
+"class": "android.widget.TextView",
+"text": "#示例话题",
+"description": null,
+"bounds": [
+322,
+1373,
+552,
+1422
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 98,
+"view": "com.xingin.xhs:id/testText",
+"class": "android.widget.TextView",
+"text": "#户外色卡拼图",
+"description": null,
+"bounds": [
+619,
+1373,
+812,
+1422
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+},
+{
+"node": 99,
+"view": "com.xingin.xhs:id/testText",
+"class": "android.widget.TextView",
+"text": "#高饱和度色系",
+"description": null,
+"bounds": [
+879,
+1373,
+1072,
+1422
+],
+"clickable": false,
+"editable": false,
+"scrollable": false
+}
+]
+}

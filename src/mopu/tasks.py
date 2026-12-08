@@ -28,6 +28,9 @@ class Queue(Continuation):
         self.data = json.loads(self.path.read_text()) if self.path.exists() else {
             'version': 1, 'tasks': [], 'events': [], 'settings': {'quiet': True, 'screen_off': True, 'close_pauses': True}}
         self.owner = 'paused'
+        # Session-only handoff: restart never silently reopens access.
+        self.intake_open = False
+        self.intake_task = None
         self.current = None
         self.generation = 0
         self.lease = None
@@ -51,13 +54,18 @@ class Queue(Continuation):
             raise ValueError('任务不存在')
         return task
 
-    def add(self, title, instruction, agent, agent_name):
-        self.reject_duplicate(agent)
+    def add(self, title, instruction, agent, agent_name, *, authorized_new=False, display_only=False):
+        if not authorized_new:
+            self.reject_duplicate(agent)
         if not title.strip() or len(title) > 120 or not instruction.strip() or len(instruction) > 12000:
             raise ValueError('请填写任务标题和说明，标题最多120字')
         task = {'id': secrets.token_hex(6), 'title': title.strip(), 'instruction': instruction.strip(),
-                'agent': agent, 'agent_name': agent_name, 'status': 'queued', 'created_at': now(),
+                'agent': agent, 'agent_name': agent_name, 'status': 'display_only' if display_only else 'queued', 'created_at': now(),
                 'wait_reason': '', 'receipt': None, 'checkpoint': '', 'action': '等待原助手领取', 'result': '', 'steps': 0}
+        # Signed publishing jobs record every send before dispatch. Initialize
+        # coverage at creation; missing evidence in older tasks stays unknown.
+        if display_only:
+            task['deliveries'] = []
         self.data['tasks'].append(task)
         self.event(f'{agent_name} 添加任务：{title}')
         return copy.deepcopy(task)
@@ -95,14 +103,58 @@ class Queue(Continuation):
         self.current = None
         self.save()
 
+    def remember_handback(self):
+        task_id = self.current or self.intake_task
+        if not task_id:
+            return
+        task = self.get(task_id)
+        if (task.get('run_options', {}).get('resume_after_handback')
+                and task['status'] in ('queued', 'running', 'paused')
+                and not self.needs_review(task)):
+            self.data['handback_task'] = {'id': task_id, 'review': self.stage(task)['id']}
+
+    def handback_candidate(self):
+        saved = self.data.get('handback_task')
+        if not saved:
+            return None
+        task = self.get(saved['id'])
+        stage, limits = self.stage(task), task.get('task_limits')
+        if (not stage or stage['id'] != saved['review'] or not limits
+                or task['status'] != 'blocked' or task.get('deleted_at') or task.get('user_held')
+                or time.time() >= limits['expires_at'] or self.total(task) >= limits['call_ceiling']):
+            return None
+        return task
+
+    def activate_handback(self, task):
+        if self.handback_candidate() is not task or self.owner != 'transition':
+            raise PermissionError('no eligible task for console handback')
+        prior = self.stage(task)
+        limits = task['task_limits']
+        total = self.total(task)
+        review = {'id': secrets.token_hex(12), 'state': 'approved',
+                  'source': 'console_handback', 'kind': 'whole_task', 'reviewed_at': time.time(),
+                  'expires_at': limits['expires_at'], 'ceiling': limits['call_ceiling'],
+                  'start_total': total, 'budget': limits['call_ceiling'] - total,
+                  'max_deliveries': limits['delivery_ceiling'] - len(task.get('deliveries', [])),
+                  'scope': prior['scope'], 'prior_review': prior['id']}
+        task['reviews'].append(review)
+        limits['review_id'] = review['id']
+        task.update(status='queued', stop_reason='', wait_reason='', claim_until=time.monotonic()+120,
+                    action='你已交还手机；原助手领取后重新读屏并续跑')
+        self.intake_task = task['id']
+        self.data.pop('handback_task', None)
+        self.event('人工交还后恢复原任务授权：' + task['title'])
+
     def claim(self, agent):
         if self.owner != 'agent':
             return None
         self.expire()
         if self.lease:
             return None
-        t = self.head()
-        if t and any(other is not t and other['agent']==agent and self.needs_review(other) for other in self.data['tasks']):
+        t = self.get(self.intake_task) if self.intake_open and self.intake_task else (None if self.intake_open else self.head())
+        if t and (t.get('deleted_at') or t.get('user_held') or t['status'] not in ('queued','paused','running')):
+            return None
+        if t and not self.intake_open and any(other is not t and other['agent']==agent and self.needs_review(other) for other in self.data['tasks']):
             return None
         if not t or t['agent'] != agent or t.get('wait_reason'):
             return None
@@ -150,7 +202,8 @@ class Queue(Continuation):
             stage.update(state='closed', close_reason='任务阶段结束', ended_total=self.total(t))
         self.invalidate('任务结束')
         if stage and stage.get('kind') == 'whole_task':
-            self.owner = 'human'  # Do not implicitly start unrelated historic tasks.
+            self.intake_task = None
+            self.owner = 'agent' if self.intake_open else 'human'  # Open for NEW authorized tasks only.
         self.event(('任务受阻：' if blocked else '任务已核验：' if verified else '结果待核验：') + t['title'])
 
     def move(self, ident, direction):
@@ -175,11 +228,16 @@ class Queue(Continuation):
 
     def cancel(self, ident):
         t = self.get(ident)
-        if self.needs_review(t) or t.get('pending_delivery'):
-            raise PermissionError('先检查原任务及未确认动作；接管可随时停止，不用结束任务绕过检查')
+        if t.get('pending_delivery'):
+            raise PermissionError('先核对未确认发送；取消不会清除发送证据')
+        stage = self.stage(t)
+        if stage and stage['state'] in ('approved','active'):
+            stage.update(state='closed', close_reason='用户取消任务', ended_total=self.total(t))
         if self.current == ident:
             self.invalidate('任务已取消')
         t.update(status='cancelled', action='已取消，保留已有结果')
+        if self.intake_task == ident: self.intake_task = None
+        t.setdefault('management_history', []).append({'at':now(), 'action':'cancel', 'source':'console'})
         self.event('取消任务：' + t['title'])
 
     def manage(self, action, ids, validate_only=False):
@@ -238,4 +296,5 @@ class Queue(Continuation):
     def snapshot(self):
         self.expire()
         return {**copy.deepcopy(self.data), 'owner': self.owner, 'current': self.current,
-                'generation': self.generation, 'lease_active': self.lease is not None}
+                'generation': self.generation, 'lease_active': self.lease is not None,
+                'intake_open':self.intake_open, 'intake_task':self.intake_task}

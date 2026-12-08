@@ -16,6 +16,40 @@ KINDS = {'tap':'点击','swipe':'滑动','long_press':'长按','double_tap':'双
 MERGE_SECONDS = 30
 
 
+def notification_config(root):
+    try:
+        cfg = json.loads((Path(root)/'activity-notifications.json').read_text())
+        command = cfg.get('command')
+        if not isinstance(command,list) or not command or not all(isinstance(x,str) and x for x in command): return {}
+        return cfg
+    except (OSError, ValueError): return {}
+
+
+async def send_notification(root, event_id, title, body):
+    cfg = notification_config(root)
+    if not cfg: return {'status':'unconfigured'}
+    # The private hook accepts text on stdin plus stable event id/title arguments.
+    p = None
+    try:
+        p=await asyncio.create_subprocess_exec(*cfg['command'],'--event-id',event_id,'--title',title,
+            stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
+        stdout,_=await asyncio.wait_for(p.communicate(body.encode()),30)
+        result=json.loads(stdout)
+        if p.returncode==0 and result.get('ok') is True and result.get('status')=='sent' and result.get('messageId'):
+            return {'status':'sent','message_id':str(result['messageId'])[:100],
+                    'deduplicated':bool(result.get('deduplicated'))}
+        return {'status':'failed'}
+    except asyncio.CancelledError:
+        if p and p.returncode is None:
+            p.kill();await p.wait()
+        raise
+    except (OSError,ValueError,asyncio.TimeoutError):
+        if p and p.returncode is None:
+            p.kill();await p.wait()
+        return {'status':'unknown'}
+
+
+
 class ActivityLog:
     def __init__(self, root, clock=time.time):
         self.root, self.clock = Path(root), clock
@@ -38,12 +72,7 @@ class ActivityLog:
     def save(self): atomic(self.path,self.data)
 
     def config(self):
-        try:
-            cfg = json.loads((self.root/'activity-notifications.json').read_text())
-            command = cfg.get('command')
-            if not isinstance(command,list) or not command or not all(isinstance(x,str) and x for x in command): return {}
-            return cfg
-        except (OSError, ValueError): return {}
+        return notification_config(self.root)
 
     def verified(self):
         try:
@@ -121,27 +150,7 @@ class ActivityLog:
                 'apps':self.apps.snapshot(connected,self.data['enabled'])}
 
     async def send(self, event_id, title, body):
-        cfg = self.config()
-        if not cfg: return {'status':'unconfigured'}
-        # The private hook accepts text on stdin plus stable event id/title arguments.
-        p = None
-        try:
-            p=await asyncio.create_subprocess_exec(*cfg['command'],'--event-id',event_id,'--title',title,
-                stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
-            stdout,_=await asyncio.wait_for(p.communicate(body.encode()),30)
-            result=json.loads(stdout)
-            if p.returncode==0 and result.get('ok') is True and result.get('status')=='sent' and result.get('messageId'):
-                return {'status':'sent','message_id':str(result['messageId'])[:100],
-                        'deduplicated':bool(result.get('deduplicated'))}
-            return {'status':'failed'}
-        except asyncio.CancelledError:
-            if p and p.returncode is None:
-                p.kill();await p.wait()
-            raise
-        except (OSError,ValueError,asyncio.TimeoutError):
-            if p and p.returncode is None:
-                p.kill();await p.wait()
-            return {'status':'unknown'}
+        return await send_notification(self.root, event_id, title, body)
 
     async def tick(self, connected=True):
         async with self.notification_lock:

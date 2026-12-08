@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "display": 0,
+  "id": "9fd4acf91ef0dc0c8ecc94d2",
+  "name": "系统设置搜索",
+  "steps": [
+    {
+      "before": "com.android.settings",
+      "target": {
+        "type": "TextView",
+        "id": "com.android.settings:id/search_action_bar_title"
+      },
+      "action": "tap",
+      "after": "com.android.settings.intelligence",
+      "check": {
+        "type": "AutoCompleteTextView",
+        "id": "android:id/search_src_text"
+      }
+    },
+    {
+      "before": "com.android.settings.intelligence",
+      "target": {
+        "type": "AutoCompleteTextView",
+        "id": "android:id/search_src_text"
+      },
+      "action": "input",
+      "after": "com.android.settings.intelligence",
+      "check": {
+        "type": "TextView",
+        "id": "android:id/title",
+        "text": "${keyword}"
+      }
+    }
+  ]
+}

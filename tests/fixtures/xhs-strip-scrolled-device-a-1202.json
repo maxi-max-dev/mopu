@@ -1,0 +1,817 @@
+{
+ "source": "device-a 2026-12-02 xhs editor after outer scroll_backward + imageRv scroll_forward",
+ "nodes": [
+  {
+   "node": 1,
+   "bounds": [
+    0,
+    0,
+    720,
+    1280
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/swipe"
+  },
+  {
+   "node": 2,
+   "bounds": [
+    0,
+    1244,
+    720,
+    1280
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "android:id/navigationBarBackground"
+  },
+  {
+   "node": 5,
+   "bounds": [
+    0,
+    0,
+    720,
+    1244
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/action_bar_root"
+  },
+  {
+   "node": 6,
+   "bounds": [
+    0,
+    0,
+    720,
+    1244
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "android:id/content"
+  },
+  {
+   "node": 7,
+   "bounds": [
+    0,
+    0,
+    720,
+    1244
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBPostRoot"
+  },
+  {
+   "node": 8,
+   "bounds": [
+    0,
+    0,
+    720,
+    1244
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/ContentContainer"
+  },
+  {
+   "node": 9,
+   "bounds": [
+    0,
+    0,
+    720,
+    1244
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBPostFullPageArea"
+  },
+  {
+   "node": 10,
+   "bounds": [
+    0,
+    0,
+    720,
+    75
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBPostTopArea"
+  },
+  {
+   "node": 11,
+   "bounds": [
+    0,
+    1125,
+    720,
+    1244
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBPostArea"
+  },
+  {
+   "node": 12,
+   "bounds": [
+    0,
+    0,
+    720,
+    1125
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": true,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBScrollView"
+  },
+  {
+   "node": 13,
+   "bounds": [
+    0,
+    0,
+    720,
+    75
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaTopBarContainer"
+  },
+  {
+   "node": 15,
+   "bounds": [
+    0,
+    0,
+    720,
+    1125
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBPostMainLL"
+  },
+  {
+   "node": 16,
+   "bounds": [
+    15,
+    1,
+    89,
+    75
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "description": "返回",
+   "view": "com.xingin.xhs:id/capaCancelBtn"
+  },
+  {
+   "node": 17,
+   "bounds": [
+    558,
+    17,
+    702,
+    59
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "存草稿",
+   "view": "com.xingin.xhs:id/capaTopSaveDraftBtn"
+  },
+  {
+   "node": 18,
+   "bounds": [
+    24,
+    1143,
+    238,
+    1203
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaDailyMomentBtn"
+  },
+  {
+   "node": 19,
+   "bounds": [
+    250,
+    1143,
+    696,
+    1203
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "发笔记",
+   "view": "com.xingin.xhs:id/capaBigPostBtn"
+  },
+  {
+   "node": 20,
+   "bounds": [
+    0,
+    0,
+    720,
+    75
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBPostInnerTopArea"
+  },
+  {
+   "node": 21,
+   "bounds": [
+    0,
+    75,
+    720,
+    220
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaLCBPostImageVideoArea"
+  },
+  {
+   "node": 22,
+   "bounds": [
+    0,
+    220,
+    720,
+    1125
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/dynamicLayout"
+  },
+  {
+   "node": 23,
+   "bounds": [
+    54,
+    1155,
+    144,
+    1191
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "发日常",
+   "view": "com.xingin.xhs:id/capaDailyMomentTitle"
+  },
+  {
+   "node": 24,
+   "bounds": [
+    150,
+    1161,
+    220,
+    1185
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "3 天可见",
+   "view": "com.xingin.xhs:id/capaDailyMomentSubtitle"
+  },
+  {
+   "node": 25,
+   "bounds": [
+    0,
+    75,
+    720,
+    220
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/imageNoteLayout"
+  },
+  {
+   "node": 28,
+   "bounds": [
+    0,
+    75,
+    720,
+    220
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": true,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/imageRv"
+  },
+  {
+   "node": 29,
+   "bounds": [
+    0,
+    220,
+    720,
+    295
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/editTitleLayout"
+  },
+  {
+   "node": 30,
+   "bounds": [
+    0,
+    295,
+    720,
+    1125
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/editContentLayout"
+  },
+  {
+   "node": 31,
+   "bounds": [
+    0,
+    89,
+    73,
+    206
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaItemImage"
+  },
+  {
+   "node": 32,
+   "bounds": [
+    81,
+    89,
+    198,
+    206
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaItemImage"
+  },
+  {
+   "node": 33,
+   "bounds": [
+    206,
+    89,
+    323,
+    206
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaItemImage"
+  },
+  {
+   "node": 34,
+   "bounds": [
+    331,
+    89,
+    448,
+    206
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaItemImage"
+  },
+  {
+   "node": 35,
+   "bounds": [
+    456,
+    89,
+    573,
+    206
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capaItemImage"
+  },
+  {
+   "node": 36,
+   "bounds": [
+    581,
+    89,
+    698,
+    206
+   ],
+   "clickable": true,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/capa_add_image"
+  },
+  {
+   "node": 37,
+   "bounds": [
+    23,
+    220,
+    720,
+    295
+   ],
+   "clickable": true,
+   "editable": true,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "示例短标题",
+   "view": "com.xingin.xhs:id/editTitle"
+  },
+  {
+   "node": 38,
+   "bounds": [
+    0,
+    295,
+    720,
+    1125
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": true,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/editContentScrollView"
+  },
+  {
+   "node": 39,
+   "bounds": [
+    0,
+    89,
+    73,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/imageContainer"
+  },
+  {
+   "node": 40,
+   "bounds": [
+    81,
+    89,
+    198,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/imageContainer"
+  },
+  {
+   "node": 41,
+   "bounds": [
+    206,
+    89,
+    323,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/imageContainer"
+  },
+  {
+   "node": 42,
+   "bounds": [
+    331,
+    89,
+    448,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/imageContainer"
+  },
+  {
+   "node": 43,
+   "bounds": [
+    456,
+    89,
+    573,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/imageContainer"
+  },
+  {
+   "node": 44,
+   "bounds": [
+    0,
+    295,
+    720,
+    1125
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/editContentContainer"
+  },
+  {
+   "node": 45,
+   "bounds": [
+    0,
+    89,
+    73,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/image"
+  },
+  {
+   "node": 47,
+   "bounds": [
+    50,
+    89,
+    73,
+    112
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "2",
+   "view": "com.xingin.xhs:id/imageCount"
+  },
+  {
+   "node": 48,
+   "bounds": [
+    81,
+    89,
+    198,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/image"
+  },
+  {
+   "node": 50,
+   "bounds": [
+    175,
+    89,
+    198,
+    112
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "3",
+   "view": "com.xingin.xhs:id/imageCount"
+  },
+  {
+   "node": 51,
+   "bounds": [
+    206,
+    89,
+    323,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/image"
+  },
+  {
+   "node": 53,
+   "bounds": [
+    300,
+    89,
+    323,
+    112
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "4",
+   "view": "com.xingin.xhs:id/imageCount"
+  },
+  {
+   "node": 54,
+   "bounds": [
+    331,
+    89,
+    448,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/image"
+  },
+  {
+   "node": 56,
+   "bounds": [
+    425,
+    89,
+    448,
+    112
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "5",
+   "view": "com.xingin.xhs:id/imageCount"
+  },
+  {
+   "node": 57,
+   "bounds": [
+    456,
+    89,
+    573,
+    206
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "view": "com.xingin.xhs:id/image"
+  },
+  {
+   "node": 59,
+   "bounds": [
+    550,
+    89,
+    573,
+    112
+   ],
+   "clickable": false,
+   "editable": false,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "6",
+   "view": "com.xingin.xhs:id/imageCount"
+  },
+  {
+   "node": 60,
+   "bounds": [
+    0,
+    295,
+    720,
+    1125
+   ],
+   "clickable": true,
+   "editable": true,
+   "scrollable": false,
+   "selected": false,
+   "checked": false,
+   "enabled": true,
+   "text": "正文（略）",
+   "view": "com.xingin.xhs:id/postNoteEditContentView"
+  }
+ ]
+}

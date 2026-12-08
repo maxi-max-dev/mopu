@@ -11,7 +11,7 @@ from mopu.multiscreen_agent import Backend
 class ConsoleTests(unittest.IsolatedAsyncioTestCase):
  async def asyncSetUp(self):
   self.tmp=tempfile.TemporaryDirectory();q=Mock();q.generation=1;q.lease={'expires':time.monotonic()+60};q.check.return_value={'id':'t'}
-  self.c=SimpleNamespace(queue=q,state_dir=Path(self.tmp.name),op=asyncio.Lock());self.m=MultiscreenJobs(self.c);self.c.multiscreen_jobs=self.m
+  self.c=SimpleNamespace(queue=q,state_dir=Path(self.tmp.name),op=asyncio.Lock(),observations=Mock(),device=SimpleNamespace(check_transport=Mock()));self.m=MultiscreenJobs(self.c);self.c.multiscreen_jobs=self.m
   self.job={'id':'j','task_id':'t','agent':'a','generation':1,'status':'running','_lease':'secret'}
   self.screen=SimpleNamespace(display=4,video=Mock(),cw=Mock(),size=(720,1280));self.screen.video.done.return_value=False;self.screen.cw.drain=AsyncMock()
   self.backend=SimpleNamespace(screens=[self.screen],entered=True,bridge=AsyncMock(return_value={'screens':[{'id':4,'paused':False,'app':'Browser'}]}))
@@ -56,3 +56,32 @@ class ConsoleTests(unittest.IsolatedAsyncioTestCase):
   state=await self.m.inventory(self.job);self.assertTrue(all(s['paused'] for s in state['screens']))
   state=await self.m.hold(self.job,5,False)
   self.assertTrue(state['screens'][0]['paused']);self.assertFalse(state['screens'][1]['paused'])
+
+ async def test_primary_requires_explicit_enable_and_fresh_frame(self):
+  self.backend.adb=AsyncMock()
+  r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'wake'});self.assertEqual(r.status,409)
+  await self.client.post('/api/multiscreen/j/primary_enable/0',json={'enabled':True})
+  r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'wake'});self.assertEqual(r.status,200)
+  self.backend.adb.assert_awaited_once_with('shell','input','-d','0','keyevent','KEYCODE_WAKEUP')
+  self.screen.cw.write.assert_called_once_with(bytes([10,1]))
+  r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'tap','x':10,'y':10});self.assertEqual(r.status,409)
+  self.job['_primary_frame']={'id':'fresh','at':time.monotonic(),'width':1080,'height':2400}
+  r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'tap','frame':'fresh','x':10,'y':10});self.assertEqual(r.status,200)
+  r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'tap','frame':'fresh','x':10,'y':10});self.assertEqual(r.status,409)
+  self.c.queue.generation+=1
+  r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'home'});self.assertEqual(r.status,409)
+  self.assertEqual(self.backend.adb.await_count,2)
+ async def test_primary_rejects_out_of_bounds_and_expired_frame(self):
+  self.backend.adb=AsyncMock();self.job['_primary_control']=True
+  for frame,x in [({'id':'f','at':time.monotonic()-6,'width':1080,'height':2400},10),({'id':'f','at':time.monotonic(),'width':1080,'height':2400},1080)]:
+   self.job['_primary_frame']=frame
+   r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'tap','frame':'f','x':x,'y':10});self.assertEqual(r.status,409)
+  self.backend.adb.assert_not_awaited()
+
+ async def test_primary_refresh_does_not_invalidate_recent_pointer_down(self):
+  self.backend.adb=AsyncMock();self.job['_primary_control']=True
+  old={'id':'old','at':time.monotonic(),'width':1080,'height':2400}
+  self.job['_primary_frames']={'old':old};self.job['_primary_frame']={**old,'id':'new'}
+  r=await self.client.post('/api/multiscreen/j/primary_input/0',json={'kind':'swipe','frame':'old','x':100,'y':1800,'end_x':100,'end_y':600});self.assertEqual(r.status,200)
+  self.backend.adb.assert_awaited_once_with('shell','input','-d','0','swipe','100','1800','100','600','350')
+  self.assertNotIn('_primary_frames',self.job)

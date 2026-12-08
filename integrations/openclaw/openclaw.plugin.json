@@ -39,9 +39,7 @@
       "optional": true
     }
   },
-  "skills": [
-    "./skills"
-  ],
+  "skills": [],
   "configSchema": {
     "type": "object",
     "additionalProperties": false,

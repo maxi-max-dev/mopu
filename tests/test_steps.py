@@ -29,6 +29,23 @@ class StepTests(unittest.IsolatedAsyncioTestCase):
         for ref in ['fake',self.c.observations.record(self.task['id'],self.c.queue.generation,'mobile_list_apps')['id']]:
             with self.assertRaises(ValueError):await self.step(observation_id=ref)
         self.c.device.backend.assert_not_called()
+    async def test_step_without_observation_id_observes_first(self):
+        await self.setup_backend();r=await self.step(observation_id=None)
+        names=[call.args[0] for call in self.c.device.backend.await_args_list]
+        self.assertEqual(names,['mobile_list_elements_on_screen','mobile_click_on_screen_at_coordinates','mobile_list_elements_on_screen'])
+        self.assertIn('phone_harness_observation',json.dumps(r));self.assertFalse(r.get('isError',False))
+    async def test_phone_call_input_observes_first(self):
+        await self.setup_backend()
+        r=await self.call('call',name='mobile_press_button',arguments={'button':'HOME'})
+        names=[call.args[0] for call in self.c.device.backend.await_args_list]
+        self.assertEqual(names,['mobile_list_elements_on_screen','mobile_press_button'])
+        self.assertFalse(r.get('isError',False))
+    async def test_step_without_progress_keeps_saved_checkpoint(self):
+        await self.setup_backend()
+        self.c.queue.get(self.task['id']).update(checkpoint='既往进度',action='既往下一步')
+        r=await self.step(progress=None,next_action=None)
+        self.assertFalse(r.get('isError',False))
+        self.assertEqual(self.c.queue.get(self.task['id'])['checkpoint'],'既往进度')
     async def test_screenshot_returns_image_blocks(self):
         self.c.device.backend=AsyncMock(side_effect=[{'content':[]},{'content':[{'type':'image','data':'abc','mimeType':'image/png'}]}])
         r=await self.step(observe='screenshot',expected_text=None);self.assertEqual(r['content'][0]['type'],'image')

@@ -1,0 +1,159 @@
+{
+  "source": "device-a 2026-12-02 album-4-picked-observe.json; picker footer subset",
+  "nodes": [
+    {
+      "node": 29,
+      "bounds": [
+        290,
+        119,
+        430,
+        191
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "view": "m.l.plugin.tools_plugin:id/change_album_layout",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 33,
+      "bounds": [
+        290,
+        119,
+        394,
+        191
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "所有照片",
+      "view": "com.ss.android.ugc.aweme:id/tv_title",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 63,
+      "bounds": [
+        360,
+        1161,
+        696,
+        1227
+      ],
+      "clickable": true,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "view": "m.l.plugin.tools_plugin:id/sure_view_container",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 82,
+      "bounds": [
+        474,
+        1161,
+        581,
+        1227
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "下一步 (4)",
+      "view": "m.l.plugin.tools_plugin:id/sure_view",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 112,
+      "bounds": [
+        181,
+        322,
+        238,
+        379
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "1",
+      "description": ", 已选中",
+      "view": "com.ss.android.ugc.aweme:id/fs=",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 113,
+      "bounds": [
+        421,
+        322,
+        478,
+        379
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "2",
+      "description": ", 已选中",
+      "view": "com.ss.android.ugc.aweme:id/fs=",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 114,
+      "bounds": [
+        662,
+        322,
+        719,
+        379
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "3",
+      "description": ", 已选中",
+      "view": "com.ss.android.ugc.aweme:id/fs=",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    },
+    {
+      "node": 115,
+      "bounds": [
+        181,
+        562,
+        238,
+        619
+      ],
+      "clickable": false,
+      "editable": false,
+      "scrollable": false,
+      "selected": false,
+      "checked": false,
+      "enabled": true,
+      "text": "4",
+      "description": ", 已选中",
+      "view": "com.ss.android.ugc.aweme:id/fs=",
+      "visible": true,
+      "package": "com.ss.android.ugc.aweme"
+    }
+  ]
+}

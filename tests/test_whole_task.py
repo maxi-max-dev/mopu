@@ -17,6 +17,7 @@ class WholeTaskTests(unittest.IsolatedAsyncioTestCase):
         self.c.device.clear_actions=AsyncMock();self.c.device.release_touch=AsyncMock()
         self.c.agents['fresh-ai']={'name':'Fresh AI','token':'secret','seen':time.monotonic()}
         self.q.owner='human';self.lease=''
+        await self.c.control({'action':'release'})
         async def backend(name,*args):
             if name is None:return {'tools':[]}
             if name in ('mobile_take_screenshot','mobile_list_elements_on_screen'):
@@ -79,6 +80,29 @@ class WholeTaskTests(unittest.IsolatedAsyncioTestCase):
         q=Queue(self.q.path);t=q.get(self.task['id'])
         self.assertEqual(t['pending_delivery'],'uncertain');self.assertTrue(q.needs_review(t))
         self.assertIsNone(q.lease)
+    async def test_session_distinguishes_global_ownership_from_client_lease(self):
+        await self.start()
+        session=await self.call('session')
+        self.assertTrue(session['client_lease_valid'])
+        self.assertEqual(session['client_lease_task_id'],self.task['id'])
+        self.lease='stale-token'
+        session=await self.call('session')
+        self.assertTrue(session['lease_active'])
+        self.assertFalse(session['client_lease_valid'])
+        self.q.lease['expires']=0
+        self.assertFalse((await self.call('session'))['client_lease_valid'])
+
+    async def test_summary_reports_attempts_including_unknown_and_not_sent(self):
+        await self.start()
+        obs=await self.send('not-sent')
+        await self.call('delivery_confirm',key='not-sent',outcome='not_sent',checks=self.checks(obs))
+        await self.send('unknown')
+        summary=self.q.review_summary(self.task)
+        self.assertEqual(summary['total_delivery_attempts'],2)
+        self.assertEqual(summary['stage']['remaining_delivery_attempts'],148)
+        self.assertEqual(summary['stage']['expires_at'],self.task['reviews'][-1]['expires_at'])
+        self.assertEqual(summary['stage']['budget_semantics'],'additional_stage_allowance')
+
     async def test_heartbeat_and_catalog_are_free(self):
         await self.start();self.c.device.tools=AsyncMock(return_value=[])
         for _ in range(10):await self.call('heartbeat')
@@ -89,14 +113,37 @@ class WholeTaskTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ValueError):await self.call('start',**args)
         self.assertEqual(self.q.data['tasks'],[])
     async def test_active_other_client_cannot_be_preempted(self):
-        self.q.add('Other','Other task','other','Other');self.q.owner='agent';claim=self.q.claim('other')
+        self.q.add('Other','Other task','other','Other');self.q.owner='agent';self.q.intake_open=False;claim=self.q.claim('other')
         with self.assertRaises(PermissionError):await self.call('start',**self.args())
         self.assertEqual(self.q.lease['token'],claim['lease']);self.assertEqual(len(self.q.data['tasks']),1)
     async def test_regular_tasks_can_record_delivery(self):
         t=self.q.add('Legacy','Authorized legacy send','fresh-ai','Fresh AI');self.task=self.q.get(t['id'])
-        self.q.owner='agent';self.lease=self.q.claim('fresh-ai')['lease']
+        self.q.owner='agent';self.q.intake_open=False;self.lease=self.q.claim('fresh-ai')['lease']
         obs=await self.send('legacy-recipient')
         await self.call('delivery_confirm',key='legacy-recipient',outcome='delivered',checks=self.checks(obs))
         self.assertEqual(self.q.review_summary(self.task)['verified_deliveries'],1)
+    async def next_day(self,grant):
+        self.lease=''
+        r=await self.call('start',**dict(self.args(),authorization_id=grant,title='Next day'))
+        return self.q.get(r['task_id'])
+    async def test_honest_unverified_finish_does_not_block_next_task(self):
+        await self.start();obs=await self.send('synthetic-0')
+        await self.call('delivery_confirm',key='synthetic-0',outcome='delivered',checks=self.checks(obs))
+        r=await self.call('finish',result='Synthetic run with open notes',checks=self.checks(self.source()),unresolved=['Synthetic mismatch left as is'])
+        self.assertEqual(r['status'],'unverified');old=self.task
+        new=await self.next_day('synthetic-grant-002')
+        self.assertEqual(self.q.owner,'agent');self.assertEqual((await self.call('wait'))['task']['id'],new['id'])
+        self.assertEqual(old['status'],'unverified');self.assertEqual(old['result'],'Synthetic run with open notes')
+        await self.c.control({'action':'cancel','id':old['id']})  # The console can now close it, keeping the result.
+        self.assertEqual(old['status'],'cancelled');self.assertEqual(old['result'],'Synthetic run with open notes')
+    async def test_unconfirmed_send_still_blocks_and_names_task(self):
+        await self.start();await self.send('synthetic-0')
+        r=await self.call('finish',result='Stopped mid-send');self.assertEqual(r['status'],'unverified')
+        with self.assertRaisesRegex(PermissionError,self.task['id']):await self.next_day('synthetic-grant-002')
+        self.assertEqual(len(self.q.data['tasks']),1)
+    async def test_stopped_grant_still_blocks_and_names_task(self):
+        await self.start();await self.c.transition_to('human','user takeover')
+        with self.assertRaisesRegex(PermissionError,'交给助手'):await self.next_day('synthetic-grant-002')
+        self.assertEqual(len(self.q.data['tasks']),1)
 
 if __name__=='__main__':unittest.main()

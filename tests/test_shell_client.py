@@ -17,6 +17,7 @@ class ShellClientTests(unittest.IsolatedAsyncioTestCase):
         self.tmp=tempfile.TemporaryDirectory();self.c=Console(CONFIG,self.tmp.name)
         self.c.device.connected=True;self.c.device.clear_actions=AsyncMock();self.c.device.release_touch=AsyncMock()
         self.c.queue.owner='human'
+        await self.c.control({'action':'release'})
         app=web.Application(middlewares=[secure]);app['console']=self.c;app.router.add_post('/api/agent',agent)
         self.http=TestClient(TestServer(app));await self.http.start_server()
         self.c.origin=str(self.http.make_url('/')).rstrip('/')
@@ -38,7 +39,7 @@ class ShellClientTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.c.queue.get(start['task_id'])['steps'],0)
         for p in Path(self.tmp.name,'clients').glob('*.json'):self.assertEqual(p.stat().st_mode&0o777,0o600)
         await self.cli('phone_finish',{'result':'No external sends; synthetic test finished'})
-        self.assertEqual(self.c.queue.owner,'human');self.assertIsNone(self.c.queue.lease)
+        self.assertEqual(self.c.queue.owner,'agent');self.assertTrue(self.c.queue.intake_open);self.assertIsNone(self.c.queue.lease)
     async def test_standard_stdio_mcp_start_wait_heartbeat_finish(self):
         import sys
         process=await asyncio.create_subprocess_exec(sys.executable,'-m','mopu.cli','--state',self.tmp.name,'mcp','--agent','fresh-mcp-ai',stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE)
@@ -53,7 +54,7 @@ class ShellClientTests(unittest.IsolatedAsyncioTestCase):
                 ('phone_wait',{}),('phone_heartbeat',{}),('phone_finish',{'result':'Synthetic only'})],3):
                 result=await rpc(i,'tools/call',{'name':name,'arguments':args})
                 self.assertFalse(result.get('isError'),result)
-            self.assertEqual(self.c.queue.owner,'human')
+            self.assertEqual(self.c.queue.owner,'agent');self.assertTrue(self.c.queue.intake_open)
             self.assertEqual(len(self.c.queue.data['tasks']),1)
         finally:
             process.stdin.close();await asyncio.wait_for(process.wait(),5)

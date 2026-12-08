@@ -10,6 +10,8 @@ from pathlib import Path
 
 def ensure_console(state):
     state = Path(state)
+    from .transport_guard import require_enabled
+    require_enabled(state)
     def existing():
         try:
             endpoint = json.loads((state/'endpoint.json').read_text())

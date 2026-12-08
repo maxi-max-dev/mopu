@@ -1,0 +1,274 @@
+[
+  {
+    "node": 0,
+    "view": null,
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 1,
+    "view": null,
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 2,
+    "view": "android:id/content",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 3,
+    "view": "com.ss.android.ugc.aweme:id/root_view",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 4,
+    "view": null,
+    "class": "android.view.ViewGroup",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 5,
+    "view": "com.ss.android.ugc.aweme:id/ae-",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1510
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 6,
+    "view": "com.ss.android.ugc.aweme:id/awv",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      1539,
+      881,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 7,
+    "view": null,
+    "class": "android.view.ViewGroup",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1510
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 8,
+    "view": null,
+    "class": "android.view.ViewGroup",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      1539,
+      881,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 9,
+    "view": "com.ss.android.ugc.aweme:id/cover",
+    "class": "android.widget.ImageView",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      679,
+      881,
+      1362
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 10,
+    "view": "com.ss.android.ugc.aweme:id/a1i",
+    "class": "android.widget.FrameLayout",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      735,
+      679,
+      881,
+      825
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 11,
+    "view": "com.ss.android.ugc.aweme:id/title",
+    "class": "android.widget.TextView",
+    "text": "继续编辑作品吗？",
+    "description": "null",
+    "bounds": [
+      198,
+      1362,
+      881,
+      1510
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 12,
+    "view": "com.ss.android.ugc.aweme:id/cz3",
+    "class": "android.view.View",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      198,
+      1539,
+      881,
+      1540
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 13,
+    "view": "com.ss.android.ugc.aweme:id/cv",
+    "class": "android.widget.Button",
+    "text": "存草稿",
+    "description": "null",
+    "bounds": [
+      198,
+      1540,
+      539,
+      1659
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 14,
+    "view": "com.ss.android.ugc.aweme:id/c1l",
+    "class": "android.view.View",
+    "text": "null",
+    "description": "null",
+    "bounds": [
+      539,
+      1540,
+      540,
+      1662
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 15,
+    "view": "com.ss.android.ugc.aweme:id/cx",
+    "class": "android.widget.Button",
+    "text": "去编辑",
+    "description": "null",
+    "bounds": [
+      540,
+      1540,
+      881,
+      1662
+    ],
+    "clickable": true,
+    "editable": false,
+    "scrollable": false
+  },
+  {
+    "node": 16,
+    "view": null,
+    "class": "android.widget.TextView",
+    "text": "null",
+    "description": "取消",
+    "bounds": [
+      774,
+      718,
+      842,
+      786
+    ],
+    "clickable": false,
+    "editable": false,
+    "scrollable": false
+  }
+]

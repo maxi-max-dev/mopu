@@ -1,4 +1,5 @@
 """Explicit first-use setup and non-invasive diagnostics. Never navigates Android."""
+from .local_transport import adb_env
 import hashlib
 import json
 import os
@@ -25,8 +26,8 @@ def executable(name, supplied=None):
     raise RuntimeError(f'{name} is missing. Install it from its official project and rerun setup; no phone settings were changed.')
 
 
-def devices(adb):
-    result = subprocess.run([adb,'devices','-l'],capture_output=True,text=True,check=True,timeout=15)
+def devices(adb, env=None):
+    result = subprocess.run([adb,'devices','-l'],capture_output=True,text=True,check=True,timeout=15,env=env)
     return [line.split()[:2] for line in result.stdout.splitlines()[1:] if len(line.split()) >= 2]
 
 
@@ -90,5 +91,5 @@ def doctor(state):
     check('adb',lambda:executable('adb',config.get('adb')))
     check('node',lambda:executable('node',config['backend_command'][0]))
     check('pinned_dependencies',lambda:verify_dependencies(config['scrcpy_server'],config['backend_command'][1]))
-    check('authorized_usb_phone',lambda:select_device(devices(config['adb']),config['serial']))
+    check('authorized_usb_phone',lambda:select_device(devices(config['adb'],adb_env(config,state)),config['serial']))
     return {'ready':all(c['ok'] for c in checks),'checks':checks,'note':'Read-only host/USB checks. This does not establish phone UI acceptance, quiet audio, or long-term reliability.'}

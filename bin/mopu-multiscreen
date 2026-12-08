@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+TASK_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -n "${MOPU_PYTHON:-}" ]; then
+  PY="$MOPU_PYTHON"
+elif [ -x "$HOME/.local/share/phone-harness/venv/bin/python" ]; then
+  PY="$HOME/.local/share/phone-harness/venv/bin/python"
+elif [ -x "$HOME/.local/share/mopu/venv/bin/python" ]; then
+  PY="$HOME/.local/share/mopu/venv/bin/python"
+else
+  PY="python3"
+fi
+PYTHONPATH="$TASK_ROOT/src" exec "$PY" -m mopu.multiscreen_cli "$@"

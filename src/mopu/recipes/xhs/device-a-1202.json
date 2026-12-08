@@ -1,0 +1,118 @@
+{
+  "label": "小红书",
+  "verified": false,
+  "note": "Historical device-a controls. Exact Android versionName was not recorded.",
+  "steps": [
+    {
+      "key": "profile",
+      "kind": "click",
+      "label": "我",
+      "id": "我",
+      "expect": "account_label"
+    },
+    {
+      "key": "create",
+      "kind": "click",
+      "label": "写笔记",
+      "fallbacks": [
+        "创作中心",
+        "+"
+      ]
+    },
+    {
+      "key": "pick_images",
+      "kind": "pick",
+      "label": "相册",
+      "fallbacks": [
+        "图片",
+        "从相册选择"
+      ],
+      "expect_count": "material_count"
+    },
+    {
+      "key": "next",
+      "kind": "click",
+      "label": "下一步",
+      "fallbacks": [
+        "完成"
+      ]
+    },
+    {
+      "key": "title",
+      "kind": "text",
+      "field": "title",
+      "label": "标题"
+    },
+    {
+      "key": "body",
+      "kind": "text",
+      "field": "body",
+      "label": "正文"
+    },
+    {
+      "key": "preview_check",
+      "kind": "check",
+      "expect_count": "material_count"
+    },
+    {
+      "key": "publish",
+      "kind": "submit",
+      "label": "发布笔记",
+      "fallbacks": [
+        "发笔记",
+        "发布"
+      ]
+    },
+    {
+      "key": "work_check",
+      "kind": "verify",
+      "label": "作品管理",
+      "fallbacks": [
+        "笔记管理",
+        "创作中心"
+      ]
+    }
+  ],
+  "schema": 1,
+  "platform": "xhs",
+  "app_version": null,
+  "source": "device-a observations 2026-12-02",
+  "profile_header": [
+    "profile_new_page_avatar_card_nickname",
+    "profile_new_page_avatar_card_redid",
+    "小红书号"
+  ],
+  "popup_rules": [
+    {
+      "id": "xhs_photo_location",
+      "package": "com.xingin.xhs",
+      "button_view": "text_refuse",
+      "button_text": "取消",
+      "prompt_tokens": [
+        "位置"
+      ]
+    }
+  ],
+  "readback": {
+    "frames": 3,
+    "settle_ms": 400,
+    "outer_scrolls": 1,
+    "end_scrolls": 3
+  },
+  "controls": {
+    "index_home": "com.xingin.xhs:id/index_home",
+    "index_me": "com.xingin.xhs:id/index_me",
+    "index_post": "com.xingin.xhs:id/index_post",
+    "albumPopLayout": "com.xingin.xhs:id/albumPopLayout",
+    "albumNameTv": "com.xingin.xhs:id/albumNameTv",
+    "mediaRv": "com.xingin.xhs:id/mediaRv",
+    "selectableLayout": "com.xingin.xhs:id/selectableLayout",
+    "capaLCBPostRoot": "com.xingin.xhs:id/capaLCBPostRoot",
+    "capaLCBScrollView": "com.xingin.xhs:id/capaLCBScrollView",
+    "capaBigPostBtn": "com.xingin.xhs:id/capaBigPostBtn",
+    "postNoteEditContentView": "com.xingin.xhs:id/postNoteEditContentView",
+    "capaItemImage": "com.xingin.xhs:id/capaItemImage",
+    "add_image": "com.xingin.xhs:id/add_image"
+  },
+  "album_root": "全部"
+}

@@ -7,6 +7,7 @@ import time
 WAIT_REASONS = {'user_unlock', 'user_decision', 'external_service'}
 REASON_TEXT = {
     'device_offline': ('等待手机连接', '连接手机后交回原助手'),
+    'reconnecting': ('手机断线，正在重连', '不要结束本轮；约30秒后再调用 phone_wait，恢复后先读屏并核对最后动作'),
     'human_control': ('等待你交回手机', '操作完成后点「交回助手」'),
     'paused': ('任务已暂停', '交回原助手后重新观察'),
     'handoff': ('正在交接控制权', '等待已发出的动作结束'),
@@ -62,8 +63,9 @@ class Observations:
         self.records = {}
         self.mutations = {}
 
-    def invalidate(self, task_id):
-        self.mutations[task_id] = time.monotonic()
+    def invalidate(self, task_id, display=None):
+        key = task_id if display is None else (task_id, display)
+        self.mutations[key] = time.monotonic()
 
     def record(self, task_id, generation, tool):
         stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -89,7 +91,9 @@ class Observations:
             obs = self.records.get(item['observation_id'])
             if not obs or obs['task_id'] != task_id or obs['generation'] != generation:
                 raise ValueError('观察ID不属于本任务当前控制权；请重新观察')
-            if time.monotonic()-obs['monotonic'] > 120 or obs['monotonic'] <= self.mutations.get(task_id, -1):
+            changed = max(self.mutations.get(task_id, -1),
+                          self.mutations.get((task_id, obs.get('display')), -1))
+            if time.monotonic()-obs['monotonic'] > 120 or obs['monotonic'] <= changed:
                 raise ValueError('观察已过期或其后发生操作；请重新读回再完成')
             checked.append({**copy.deepcopy(item), 'tool': obs['tool'], 'observed_at': obs['observed_at']})
         verified = bool(checked) and all(c['passed'] for c in checked) and not unresolved and not blocked
