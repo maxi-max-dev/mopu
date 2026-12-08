@@ -33,12 +33,12 @@ class IdleAccessTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.q.data['tasks']),1)
     async def test_lease_even_with_offline_agent_cannot_be_preempted(self):
         await self.start();lease=copy.deepcopy(self.q.lease)
-        self.c.agents['fresh-ai']['seen']=0;self.task['claim_until']=0
+        self.c.agents['fresh-ai']['seen']=time.monotonic()-10_000;self.task['claim_until']=time.monotonic()-10_000
         with self.assertRaises(PermissionError):await self.other()
         self.assertEqual(self.q.lease,lease)
     async def test_expired_lease_offline_agent_allows_new_authorized_task(self):
         await self.start();self.q.lease['expires']=0
-        self.c.agents['fresh-ai']['seen']=0;self.task['claim_until']=0
+        self.c.agents['fresh-ai']['seen']=time.monotonic()-10_000;self.task['claim_until']=time.monotonic()-10_000
         await self.other()
         self.assertTrue(self.q.needs_review(self.task))
         self.assertEqual(self.q.claim('other')['task']['agent'],'other')

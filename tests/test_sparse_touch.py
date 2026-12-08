@@ -21,7 +21,7 @@ class SparseTouchTests(unittest.IsolatedAsyncioTestCase):
         self.assertGreater(len(moves),3)
         self.assertTrue(all(p[1]==2 for p in moves))
         self.assertTrue(all(a[4]>b[4] for a,b in zip(packets[:1]+moves,moves)))
-        self.assertEqual(sum(c.args[0] for c in sleep.await_args_list),.252)
+        self.assertAlmostEqual(sum(c.args[0] for c in sleep.await_args_list),.252)
         self.assertIsNone(d.active_touch)
 
     async def test_live_motion_and_stationary_taps_do_not_get_delays(self):
