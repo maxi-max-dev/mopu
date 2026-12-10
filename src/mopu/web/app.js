@@ -304,20 +304,25 @@ function taskActions(task,full=false){
  if(task.status==='running')add('暂停任务',()=>manageTasks('hold',[task.id]),false,'',true);
  else if(!full)add(task.status==='unverified'||task.pending_delivery?'查看待核验项':task.user_held?'查看暂停原因':active?'查看任务':'查看结果',()=>detail(task.id),false,'',true);
  if(!full&&task.status==='running')add('查看详情',()=>detail(task.id));
- if(active){
+ if(active&&!task.scope_card){
   add(state.owner==='human'&&!state.lease_active?'编辑要求':'接管并编辑',()=>beginEdit(task));
   if(task.status!=='running')add(task.user_held?'取消单独暂停':'暂停任务',()=>manageTasks(task.user_held?'resume':'hold',[task.id]));
  }
  if(!task.user_held&&['queued','paused'].includes(task.status))add('调整顺序',()=>openOrder(task));
  if(!task.user_held&&task.continuation&&['blocked','paused','unverified'].includes(task.status)&&(task.long_task||task.continuation.required))add('检查并续接',()=>openContinuationReview(task),state.owner!=='human'||state.lease_active);
- if(!task.user_held&&!task.pending_delivery&&!task.long_task&&!task.continuation?.required&&(['blocked','unverified'].includes(task.status)||(task.status==='paused'&&task.wait_reason)))add('处理后重新排队',()=>control('retry',{id:task.id}));
+ if(!task.scope_card&&!task.user_held&&!task.pending_delivery&&!task.long_task&&!task.continuation?.required&&(['blocked','unverified'].includes(task.status)||(task.status==='paused'&&task.wait_reason)))add('处理后重新排队',()=>control('retry',{id:task.id}));
  add('移入回收站',()=>askDelete([task.id]),false,'danger');controls.append(more);
  return controls;
+}
+function scopeText(card){
+ const labels={look:'看屏',tap:'点击',swipe:'滑动',back:'返回',home:'主页',search_input:'搜索'};
+ const expiration=new Date(card.expires_at*1000).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+ return `范围卡 · ${card.allowed_apps.join('、')} · ${card.allowed_actions.map(a=>labels[a]).join('、')} · ${card.state==='closed'||card.state==='reached'?card.reason:expiration+' 到期'}`;
 }
 function detail(id){
  const task=state.tasks.find(task=>task.id===id);if(!task)return;detailId=id;$('detailTitle').textContent=task.title;
  const box=$('detailContent');box.replaceChildren(element('p','task-id',task.agent_name+' · '+taskLabel(task)+' · '+task.id));
- box.append(element('p','delivery-summary',deliveryText(task)));
+ box.append(element('p',task.scope_card?'scope-summary':'delivery-summary',task.scope_card?scopeText(task.scope_card):deliveryText(task)));
  const responsible=state.agents.find(a=>a.id===task.agent);
  box.append(element('p','note',`执行助手：${task.agent_name} · ${responsible?.online?'近期有响应':'离线，需回原聊天继续'}`));
  const actions=taskActions(task,true);actions.classList.add('detail-actions');box.append(actions);
@@ -383,7 +388,7 @@ function renderQueue(){
   const pos=order.findIndex(t=>t.id===task.id);top.append(check,element('span','task-index',taskView==='queue'&&pos>=0?String(pos+1).padStart(2,'0'):''),element('span','task-agent',task.agent_name),element('span','task-status',taskLabel(task)));
   row.append(top,element('div','task-title',task.title),element('div','task-action',task.deleted_at?task.wait?.next_action:['done','cancelled'].includes(task.status)?task.result||task.action:task.wait?.code==='running'?task.action:task.wait?.next_action||task.action));
   if(task.deleted_at&&(task.pending_delivery||task.continuation?.required))row.append(element('p','note','原任务待检查，仍可能阻止同一助手继续。请恢复原任务处理；删除不清除未确认发送。'));
-  row.append(element('p','task-progress',deliveryText(task)));
+  row.append(element('p','task-progress',task.scope_card?scopeText(task.scope_card):deliveryText(task)));
   const updated=task.finished_at||task.checkpoint_at||task.created_at;
   if(updated)row.append(element('p','task-updated','更新于 '+new Date(updated).toLocaleString()));
   row.append(taskActions(task));row.onclick=()=>detail(task.id);row.onkeydown=e=>{if(e.key==='Enter'&&e.target===row)detail(task.id);};box.append(row);
