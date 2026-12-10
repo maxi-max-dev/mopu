@@ -7,6 +7,9 @@
   },
   "contracts": {
     "tools": [
+      "phone_look",
+      "phone_scope_start",
+      "phone_scope_end",
       "phone_status",
       "phone_submit",
       "phone_wait",
@@ -17,6 +20,15 @@
     ]
   },
   "toolMetadata": {
+    "phone_look": {
+      "optional": true
+    },
+    "phone_scope_start": {
+      "optional": true
+    },
+    "phone_scope_end": {
+      "optional": true
+    },
     "phone_status": {
       "optional": true
     },

@@ -1,6 +1,7 @@
 from .transfers import Transfers, TransferJobs, TOOLS as FILE_TOOLS, NAMES as FILE_NAMES
 from .scripts import PhoneScripts, ScriptPort, verify_scope
 from .targets import validate_target, resolve_target
+from .scope import ScopeNavigation, summary as scope_summary
 from . import __version__
 import asyncio
 import contextlib
@@ -63,6 +64,7 @@ class Console:
         self.device.on_disconnect = self.disconnected
         self.op = asyncio.Lock()
         self.transition = asyncio.Lock()
+        self.scope = ScopeNavigation(self)
         self.token = secrets.token_urlsafe(32)
         self.origin = ''
         self.agents = {}
@@ -193,7 +195,11 @@ class Console:
             telemetry['panel'] = 'unknown'
         queue = self.queue.snapshot()
         for task in queue['tasks']:
-            task['continuation'] = self.queue.review_summary(self.queue.get(task['id']))
+            if task.get('scope_card'):
+                task['scope_card'] = scope_summary(task['scope_card'])
+                task['continuation'] = None
+            else:
+                task['continuation'] = self.queue.review_summary(self.queue.get(task['id']))
             task['delivery_summary'] = self.queue.delivery_summary(self.queue.get(task['id']))
         head = self.queue.head()
         for task in queue['tasks']:
@@ -280,6 +286,13 @@ class Console:
             raise ValueError('execution_mode必须为main或background')
         q = self.queue
         token = payload.get('lease', '')
+        if action == 'look':
+            return await self.scope.look(payload, agent['name'])
+        if action == 'scope_start':
+            return await self.scope.start(payload, name, agent['name'])
+        if action == 'scope_end':
+            self.scope.end(name)
+            return {'closed':True}
         if action == 'submit':
             required=payload.get('required_milestones',[])
             if not isinstance(required,list) or len(required)>20 or any(not isinstance(k,str) or not k.strip() or len(k)>80 for k in required) or len(set(required))!=len(required):
@@ -306,7 +319,7 @@ class Console:
                 'tasks':[{'id':t['id'], 'title':t['title'], 'status':t['status'],
                     'run_options':t.get('run_options', {}), 'execution_mode':t.get('execution_mode', 'main'),
                     'checkpoint':t.get('checkpoint'), 'continuation':t['continuation'],
-                    'task_limits':t.get('task_limits'),
+                    **({'scope_card':t['scope_card']} if t.get('scope_card') else {'task_limits':t.get('task_limits')}),
                     'delivery_summary':t['delivery_summary'],
                     'updated_at':t.get('checkpoint_at') or t.get('finished_at') or t.get('created_at'),
                     'wait':t['wait']} for t in own],
@@ -337,11 +350,13 @@ class Console:
                         raise ValueError('需要当前聊天明确授权、唯一标识及可定位来源：'+field)
                 q.expire()
                 task = q.get(payload.get('task_id'))
+                if task.get('scope_card'):
+                    raise PermissionError('旧范围卡不能续接；请使用新的范围卡')
                 q.validate_chat_time(payload.get('authorization_issued_at'))
                 options = q.run_options(payload)
                 if task['agent'] != name:
                     raise PermissionError('只能续接自己的原任务')
-                if self.grace_task() or q.lease or q.current or q.owner == 'transition':
+                if self.grace_task() or q.lease or q.current or q.owner == 'transition' or self.scope.read_lease:
                     raise PermissionError('已有占用或重连宽限期，不抢占')
                 selected = q.get(q.intake_task) if q.intake_task else None
                 if selected and selected is not task and not q.needs_review(selected) and time.monotonic() < max(selected.get('claim_until',0),self.agents.get(selected['agent'],{}).get('seen',0)+90):
@@ -390,7 +405,7 @@ class Console:
                 q.expire()
                 if self.grace_task():
                     raise PermissionError('手机断线重连中，原任务授权保留；继续调用 phone_wait，不要另开任务')
-                if q.lease or q.owner == 'transition':
+                if q.lease or q.owner == 'transition' or self.scope.read_lease:
                     raise PermissionError('手机正在执行其他操作；等待空闲后再开始，不抢占当前任务')
                 chat_start = payload.get('authorization_source') is not None
                 options = q.run_options(payload)
@@ -410,6 +425,8 @@ class Console:
                 task_id = payload.get('task_id')
                 if task_id:
                     task = q.get(task_id)
+                    if task.get('scope_card'):
+                        raise PermissionError('不能把导航范围卡转换成旧授权')
                     if task['agent'] != name: raise PermissionError('只能继续自己的原任务')
                 else:
                     pending = next((t for t in q.data['tasks'] if t['agent']==name and t.get('pending_delivery')), None)
@@ -471,6 +488,8 @@ class Console:
                 raise ValueError('需要最近状态中的expected_generation')
             async with self.transition:
                 task = q.get(ident)
+                if task.get('scope_card'):
+                    raise PermissionError('旧范围卡不能重开；请用新的范围卡')
                 if task.get('deleted_at') or task.get('user_held'):
                     raise PermissionError('此任务已删除或被你暂停，请先在控制台恢复')
                 if any(t is not task and t['agent']==name and q.needs_review(t) for t in q.data['tasks']):
@@ -489,7 +508,7 @@ class Console:
                     raise PermissionError('只能为自己的队首任务申请控制，不能插队')
                 if any(g['id'] == grant_id for t in q.data['tasks'] for g in t.get('control_authorizations', [])):
                     raise PermissionError('这次授权已经使用；人工接管后需要新的用户指令')
-                if generation != q.generation or q.owner == 'transition' or q.lease:
+                if generation != q.generation or q.owner == 'transition' or q.lease or self.scope.read_lease:
                     raise PermissionError('控制状态已变化；重新观察状态，不得自动重试接管')
                 if len(grants) >= 100:
                     raise ValueError('本任务授权记录已满')
@@ -528,12 +547,17 @@ class Console:
             q.expire()
             if q.owner == 'agent' and q.lease and q.lease['agent'] == name:
                 task = q.check(name, q.lease['token'])
+                if task.get('scope_card'):
+                    return {'lease':q.lease['token'], 'task':self.scope_task_view(task), 'generation':q.generation}
                 q.ensure_budget(task, 0)
                 return {'lease':q.lease['token'], 'task':dict(task), 'generation':q.generation}
             for _ in range(50):
-                if self.device.connected:
+                if self.device.connected and not self.scope.read_lease:
                     claim = q.claim(name)
-                    if claim: return claim
+                    if claim:
+                        if claim['task'].get('scope_card'):
+                            claim['task'] = self.scope_task_view(claim['task'])
+                        return claim
                 await asyncio.sleep(.4)
                 agent['seen'] = time.monotonic()
             own = next((t for t in self.snapshot()['tasks'] if t['agent']==name and not t.get('deleted_at') and t['status'] in ('queued','paused','running')), None)
@@ -555,7 +579,16 @@ class Console:
                                                 (row.get('receipt') or {}).get('checks', [])), None)}
         if action == 'publish':
             return await self.publish_request(payload, name)
-        q.check(name, token)
+        authorized_task = q.check(name, token)
+        if authorized_task.get('scope_card'):
+            if action == 'heartbeat':
+                self.scope.guard(authorized_task, name, token)
+                return {'task_id':authorized_task['id'], 'renewed':True, 'scope_card':scope_summary(authorized_task['scope_card'])}
+            if action not in ('finish','checkpoint'):
+                return await self.scope.step(action, payload, authorized_task, name, token)
+            # Finish also must not race an in-flight input/readback.
+            if self.op.locked():
+                raise PermissionError('设备操作尚未结束；请先核对该操作')
         if action == 'script':
             task = q.check(name, token)
             if task.get('pending_delivery') or task.get('execution_mode') == 'background':
@@ -788,6 +821,11 @@ class Console:
             async with self.op:
                 return await self.agent_tool(action,payload,name,token,agent)
         raise ValueError('未知助手动作')
+
+    @staticmethod
+    def scope_task_view(task):
+        return {k:task[k] for k in ('id','title','instruction','status','action','checkpoint','execution_mode')} | {
+            'scope_card':scope_summary(task['scope_card'])}
 
     def script_session(self, key):
         if key not in self.script_sessions:
@@ -1141,6 +1179,8 @@ class Console:
             return self.snapshot()
         if action == 'review_approve':
             async with self.transition, self.op:
+                if q.get(data.get('id')).get('scope_card'):
+                    raise PermissionError('已停止的范围卡不能人工续接；请在原对话申请新卡')
                 q.approve_continuation(data)
             return self.snapshot()
         if action == 'activity_preference':
@@ -1232,6 +1272,8 @@ class Console:
             else: q.cancel(data['id'])
         elif action == 'retry':
             t = q.get(data['id'])
+            if t.get('scope_card'):
+                raise PermissionError('范围卡不能重新排队；请在原对话申请新卡')
             if t.get('deleted_at') or t.get('user_held'):
                 raise PermissionError('请先恢复任务并取消单独暂停')
             if q.needs_review(t) or t.get('long_task'):
@@ -1418,6 +1460,8 @@ async def agent(request):
             raise ValueError('助手标识只能包含字母、数字、横线')
         existing = c.agents.get(ident)
         # Same named integration reconnects to its queue, but invalidates its old lease.
+        if existing:
+            c.scope.end(ident, '原对话重新连接；旧范围卡失效')
         if existing and c.queue.lease and c.queue.lease['agent'] == ident:
             c.queue.invalidate('原助手重新连接，必须重新观察')
         token = secrets.token_urlsafe(32)

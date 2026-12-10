@@ -147,6 +147,7 @@ public class Bridge extends ContentProvider {
  boolean allowed(int d)throws Exception{if(d<=0)return false;JSONArray a=screens(getContext());for(int i=0;i<a.length();i++)if(a.getJSONObject(i).getInt("id")==d)return true;return false;}
  public Bundle call(String method,String arg,Bundle extra){Bundle out=new Bundle();try{JSONObject r=new JSONObject();
   if(method.equals("primary_tree")||method.equals("primary_info")||method.equals("primary_text")){r=PrimaryDisplay.call(this,method,arg);}
+  else if(method.equals("scope_tree")||method.equals("scope_action")){r=ScopeDisplay.call(this,method,arg);}
   else if(method.equals("heartbeat")){
    String held=null;
    if(arg!=null){

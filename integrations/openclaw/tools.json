@@ -1,5 +1,97 @@
 [
   {
+    "name": "phone_look",
+    "description": "Observe the idle main screen. Returns a fresh observation ID, app and numbered controls, with a screenshot if fewer than five readable nodes or requested. Can wake the phone and dismiss a confirmed non-secure lock screen. Stops at a secure lock. Does not grant task control, switch displays or start a model.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "screenshot": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phone_scope_start",
+    "description": "Create a device- and conversation-bound navigation card ONLY from a fresh, explicit user instruction. Give exact user wording and a unique source identifying the actual message. The adapter fills grant ID, time and generation. Do not make up or reuse a source after takeover. Inside the allowed apps everything is allowed except payment controls and password fields; refusals explain why and what to do next. Default 20 min, max 2 h. Then phone_wait, phone_call to read the new screen, and phone_step for checked navigation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "type": "string"
+        },
+        "allowed_apps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "look",
+              "tap",
+              "swipe",
+              "back",
+              "home",
+              "search_input"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "arrival_text": {
+          "type": "string"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200,
+          "default": 1200
+        },
+        "user_authorization": {
+          "type": "string"
+        },
+        "authorization_source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "allowed_apps",
+        "allowed_actions",
+        "endpoint",
+        "user_authorization",
+        "authorization_source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phone_scope_end",
+    "description": "Close this conversation’s navigation card and release its lease. Does not affect a legacy task or a signed publish job.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "phone_delivery_skip",
     "description": "Resolve ONLY the current pending delivery after a NEW explicit user instruction accepting unknown outcome and no retry. Requires stopped execution, original task identity, fresh generation/digest, exact key, actual authorization wording/source/time and unique ID. Preserves uncertain outcome, attempts and global duplicate protection; does not count success, grant control, resume or extend budget. Same request is idempotent.",
     "inputSchema": {
@@ -195,7 +287,7 @@
   },
   {
     "name": "phone_session",
-    "description": "Compact status for this client only: task IDs, progress, remaining budget, pending send and blocker. No screen contents or full historic queue.",
+    "description": "Compact status for this client only: task IDs, progress, a navigation-card summary or legacy remaining budget, pending send and blocker. No screen contents or full historic queue.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -333,7 +425,7 @@
   },
   {
     "name": "phone_step",
-    "description": "Execute ONE authorized input with checkpoint and fresh readback. Omit observation_id and the broker observes the screen itself first, so one call is one round trip; progress and next_action fall back to the saved checkpoint. No input retries. Choose screenshot for custom editors/webviews; expected_text is only a substring diagnostic, not task verification.",
+    "description": "Execute ONE authorized input with checkpoint and fresh readback. Omit observation_id and the broker observes the screen itself first, so one call is one round trip; progress and next_action fall back to the saved checkpoint. No input retries. On a scope card, taps use an exact target (unlabeled icons by id are fine), or x/y from the card's own screenshot of the unchanged screen when the v8 tree misses a control; swipes use direction only, text or ENTER go to the focused field; only payment controls and password fields are refused. A refusal keeps the card open and returns reason and next_action: change target, never repeat it unchanged. Choose screenshot for custom editors/webviews; expected_text is only a substring diagnostic, not task verification.",
     "inputSchema": {
       "type": "object",
       "properties": {

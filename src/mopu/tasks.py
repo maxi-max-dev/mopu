@@ -35,6 +35,7 @@ class Queue(Continuation):
         self.generation = 0
         self.lease = None
         for task in self.data['tasks']:
+            self.close_scope(task, '服务重启；旧范围卡失效')
             if task['status'] == 'running':
                 task['status'] = 'paused'
                 task['action'] = '服务重启，等待重新观察后续接'
@@ -93,7 +94,31 @@ class Queue(Continuation):
     def head(self):
         return next((t for t in self.data['tasks'] if not t.get('deleted_at') and not t.get('user_held') and t['status'] in ('queued', 'paused', 'running')), None)
 
+    @staticmethod
+    def close_scope(task, reason, *, reached=False):
+        card = task.get('scope_card')
+        if not card or card['state'] not in ('approved', 'active'):
+            return False
+        card.update(state='reached' if reached else 'closed', reason=reason)
+        if task['status'] in ('queued', 'running', 'paused'):
+            task.update(status='done' if reached else 'blocked', action=reason, finished_at=now())
+            if reached:
+                task['result'] = reason
+        return True
+
+    def stop_scope(self, task, reason, *, reached=False):
+        if not self.close_scope(task, reason, reached=reached):
+            return
+        if self.intake_task == task['id']:
+            self.intake_task = None
+        if self.current == task['id']:
+            self.invalidate(reason)
+        self.event('范围卡结束：'+task['title']+' · '+reason)
+
     def invalidate(self, reason):
+        for task in self.data['tasks']:
+            if self.close_scope(task, reason) and self.intake_task == task['id']:
+                self.intake_task = None
         self.generation += 1
         self.lease = None
         if self.current:
@@ -161,6 +186,11 @@ class Queue(Continuation):
         if self.needs_review(t):
             self.stop_for_review(t, '需要人工检查原任务')
             return None
+        card = t.get('scope_card')
+        if card:
+            if card['state'] != 'approved':
+                return None
+            card['state'] = 'active'
         stage = self.stage(t)
         if stage and stage['state'] == 'approved':
             stage.update(state='active', consumed_at=time.time())
@@ -179,6 +209,15 @@ class Queue(Continuation):
         return self.get(self.lease['task'])
 
     def expire(self):
+        ident = self.current or self.intake_task
+        if ident:
+            task = self.get(ident)
+            card = task.get('scope_card')
+            if card and card['state'] in ('approved', 'active'):
+                if time.time() >= card['expires_at']:
+                    self.stop_scope(task, '范围卡有效期已到；需要新授权')
+                elif card['state'] == 'approved' and time.monotonic() >= task['claim_until']:
+                    self.stop_scope(task, '原对话未领取；旧范围卡失效')
         if self.lease and self.lease['expires'] < time.monotonic():
             self.invalidate('助手连接超时；等待原助手重新领取')
             self.event('助手租约到期，旧操作已失效')
@@ -201,7 +240,7 @@ class Queue(Continuation):
         if stage and stage['state'] in ('approved','active'):
             stage.update(state='closed', close_reason='任务阶段结束', ended_total=self.total(t))
         self.invalidate('任务结束')
-        if stage and stage.get('kind') == 'whole_task':
+        if t.get('scope_card') or (stage and stage.get('kind') == 'whole_task'):
             self.intake_task = None
             self.owner = 'agent' if self.intake_open else 'human'  # Open for NEW authorized tasks only.
         self.event(('任务受阻：' if blocked else '任务已核验：' if verified else '结果待核验：') + t['title'])
@@ -230,6 +269,7 @@ class Queue(Continuation):
         t = self.get(ident)
         if t.get('pending_delivery'):
             raise PermissionError('先核对未确认发送；取消不会清除发送证据')
+        self.close_scope(t, '用户取消任务')
         stage = self.stage(t)
         if stage and stage['state'] in ('approved','active'):
             stage.update(state='closed', close_reason='用户取消任务', ended_total=self.total(t))
@@ -263,6 +303,7 @@ class Queue(Continuation):
             # Keep the task, counters and receipts; deletion is reversible visibility,
             # not a way to reset approvals or erase uncertain sends.
             if action in ('trash', 'hold'):
+                self.stop_scope(task, '用户暂停或删除了任务；旧范围卡失效')
                 stage = self.stage(task)
                 if stage and stage['state'] in ('approved', 'active'):
                     self.stop_for_review(task, '用户暂停或删除了任务；旧阶段批准已失效')

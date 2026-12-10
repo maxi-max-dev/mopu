@@ -54,10 +54,19 @@ export function createBridge(config = {}, deps = {}) {
           client.endpoint = signature;
         }
         const action = name.slice('phone_'.length);
-        const result = await post(endpoint, {...args,...client.identity,action,lease:client.lease || ''});
+        const message = {...args};
+        if (action === 'scope_start') {
+          const source = message.authorization_source;
+          if (typeof source !== 'string' || !source.trim()) throw Error('Scope card needs a source identifying the current user message');
+          const issued = Date.now()/1000;
+          const status = await post(endpoint, {...client.identity,action:'session'});
+          const grant = createHash('sha256').update(agent+'\0'+source.trim()).digest('hex');
+          Object.assign(message,{authorization_id:'scope-'+grant,authorization_issued_at:issued,expected_generation:status.generation});
+        }
+        const result = await post(endpoint, {...message,...client.identity,action,lease:client.lease || ''});
         if (action === 'wait' && result.lease) {client.lease=result.lease; delete result.lease;}
         if (action === 'finish') client.lease=null;
-        return ['call','step'].includes(action) ? result : text(result);
+        return ['call','step','look'].includes(action) ? result : text(result);
       };
       const result = client.chain.then(run);
       client.chain = result.catch(()=>{});
