@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto';
 export function eligible(state,binding,active,attempts) {
   const head=state.tasks?.find(t=>['queued','paused','running'].includes(t.status));
   return Boolean(state.owner==='agent' && state.device?.connected && !state.lease_active && head &&
-    head.agent===binding.identity && !head.wait_reason && !active && (attempts[head.id]||0)<3);
+    head.agent===binding.identity && !head.scope_card && !head.wait_reason && !active && (attempts[head.id]||0)<3);
 }
 
 // Event-driven continuation belongs to the existing OpenClaw host. No cron,

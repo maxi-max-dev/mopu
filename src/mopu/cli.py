@@ -37,7 +37,7 @@ def main():
     call = sub.add_parser('call', help='Call any MCP tool with a persistent per-client identity; no custom bridge needed')
     call.add_argument('--agent', required=True, help='Unique identity per AI conversation')
     call.add_argument('--name')
-    call.add_argument('tool', help='phone_start, phone_wait, phone_step, etc.; list prints tool schemas')
+    call.add_argument('tool', help='phone_look, phone_scope_start, phone_start, etc.; list prints tool schemas')
     call.add_argument('--json', default='{}', help='Arguments JSON, or @path, or - for stdin')
     request_control = sub.add_parser('request-control', help='Request control through the same broker after explicit user authorization; never auto-retry')
     request_control.add_argument('--agent', required=True)

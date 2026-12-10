@@ -59,15 +59,39 @@ def parse_foreground(focus, policy, power):
             'label_source':'alias' if package in APP_NAMES else 'package'}
 
 
-async def read_foreground(device):
+async def read_foreground(device, *, scope=False):
     # Filter on-device: the host receives only current-focus identity and state
     # flags, never a full window/activity dump or an application's visible text.
     async with asyncio.timeout(4):
         focus, policy, power = await asyncio.gather(
             device.shell("dumpsys window | grep -E '^[[:space:]]*mCurrentFocus='"),
-            device.shell("dumpsys window policy | grep -E '^[[:space:]]*(showing|occluded)='"),
+            device.shell("dumpsys window policy | grep -E '^[[:space:]]*(" +
+                         ("showing|secure|screenState" if scope else "showing|occluded") + ")='"),
             device.shell("dumpsys power | grep -E '^[[:space:]]*mWakefulness='"))
-    return parse_foreground(focus,policy,power)
+    if scope:
+        def flag(name):
+            values = re.findall(r'^\s*'+name+r'=(\w+)[ \t]*$', policy, re.M)
+            return values[0] if len(values) == 1 else None
+        locked = flag('showing')
+        # Occlusion is not an unlock. Never expose a covered keyguard's tree.
+        secure = flag('secure')
+        if locked == 'true' and secure != 'false':
+            return {'status':'locked', 'secure':True if secure == 'true' else None}
+        wake = re.findall(r'\bmWakefulness=(\w+)', power)
+        if (wake in (['Asleep'], ['Dozing'], ['Dreaming']) or
+                (wake == ['Awake'] and flag('screenState') in ('SCREEN_STATE_OFF','SCREEN_STATE_TURNING_OFF'))):
+            return {'status':'asleep'}
+        if wake == ['Awake'] and locked == 'true':
+            return {'status':'locked','secure':False}
+        if wake != ['Awake'] or locked != 'false':
+            return {'status':'unknown'}
+    result = parse_foreground(focus,policy,power)
+    if scope and result['status'] == 'known':
+        windows = set(re.findall(r'^\s*mCurrentFocus=Window\{([a-f0-9]+)\s', focus, re.M))
+        if len(windows) != 1:
+            return {'status':'unknown'}
+        result['window'] = windows.pop()
+    return result
 
 
 class AppActivityLog:

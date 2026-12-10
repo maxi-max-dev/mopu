@@ -17,11 +17,12 @@ READS = {'mobile_list_elements_on_screen', 'mobile_take_screenshot', 'mobile_get
          'mobile_get_screen_size', 'mobile_get_orientation'}
 
 
-async def bridge(device, method, payload=None):
+async def bridge(device, method, payload=None, *, before_dispatch=None):
     args = ['content', 'call', '--uri', bridge_authority(getattr(device, 'config', None)), '--method', method]
     if payload is not None:
         args.extend(['--arg', shlex.quote(json.dumps(payload, ensure_ascii=False))])
-    result = await device.shell(*args)
+    result = (await device.shell(*args) if before_dispatch is None else
+              await device.adb('-s', device.serial, 'shell', *args, before_dispatch=before_dispatch))
     prefix = 'Result: Bundle[{result='
     if not result.startswith(prefix):
         raise RuntimeError('主屏无障碍服务无法完成操作，请核对手机连接与无障碍状态')

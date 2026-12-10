@@ -77,3 +77,24 @@ test('declared human/service wait suppresses automatic host continuation',()=>{
  assert.equal(eligible(state,{identity:'owner'},false,{}),false);
  state.tasks[0].wait_reason='';assert.equal(eligible(state,{identity:'owner'},false,{}),true);
 });
+
+test('scope adapter supplies grant metadata and keeps look images as MCP image blocks',async()=>{
+ const calls=[];
+ const image={type:'image',mimeType:'image/png',data:'test-pixels'};
+ const run=createBridge({}, {load:async()=>JSON.stringify({url:'http://127.0.0.1:18796',token:'test'}),fetch:async(_url,options)=>{
+  const p=JSON.parse(options.body);calls.push(p);
+  return {ok:true,json:async()=>p.action==='register'?{agent:p.agent,agent_token:p.agent}:
+   p.action==='session'?{generation:12}:p.action==='look'?{content:[image]}:{scope_card:{max_deliveries:0}}};
+ }});
+ const source='chat/A/message/1';
+ await run(ctx,'phone_scope_start',{authorization_source:source,authorization_id:'forged',expected_generation:10});
+ await run(ctx,'phone_scope_start',{authorization_source:source});
+ const [first,second]=calls.filter(p=>p.action==='scope_start');
+ assert.equal(first.expected_generation,12);
+ assert.equal(first.authorization_id,second.authorization_id);
+ assert.match(first.authorization_id,/^scope-[a-f0-9]{64}$/);
+ assert.equal(typeof first.authorization_issued_at,'number');
+ assert.deepEqual((await run(ctx,'phone_look',{})).content,[image]);
+ const state={owner:'agent',device:{connected:true},lease_active:false,tasks:[{id:'a',agent:'original',status:'queued',scope_card:{state:'approved'}}]};
+ assert.equal(eligible(state,{identity:'original'},false,{}),false);
+});
